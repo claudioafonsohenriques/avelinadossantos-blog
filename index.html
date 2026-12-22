@@ -141,6 +141,26 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
+  
+    .chapter-stack { margin-left:248px; border-top:1px solid var(--separator); }
+    .chapter { border-bottom:1px solid var(--separator); padding:22px 0; }
+    .chapter summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:18px; align-items:center; }
+    .chapter summary::-webkit-details-marker { display:none; }
+    .chapter summary strong { font-size:18px; letter-spacing:-.025em; }
+    .chapter summary span { color:var(--secondary); font-size:12px; }
+    .chapter-body { max-width:760px; padding-top:18px; color:var(--secondary); font-size:14px; line-height:1.8; }
+    .chapter-body h4 { color:var(--text); font-size:15px; margin:24px 0 8px; }
+    .chapter-body p { margin:0 0 14px; }
+    .chapter-body ul, .chapter-body ol { padding-left:22px; margin:8px 0 18px; }
+    .chapter-body li { padding:3px 0; }
+    .question-list { padding-left:22px; }
+    .question-list li { margin:0 0 12px; }
+    .reference-list p { padding-left:22px; text-indent:-22px; margin-bottom:12px; }
+    .pending-note { padding:16px 18px; background:var(--surface); border-radius:12px; color:var(--secondary); font-size:13px; line-height:1.7; margin:18px 0; }
+    .definition-space { border-bottom:1px solid var(--separator); min-height:38px; margin:12px 0 18px; }
+    @media(max-width:820px){.chapter-stack{margin-left:175px;}}
+    @media(max-width:560px){.chapter-stack{margin-left:0;}}
+
   </style>
 </head>
 <body>
@@ -157,7 +177,8 @@
       <a href="#investigacao">Investigação</a>
       <a href="#monografia">Monografia</a>
       <a href="#ambito">Âmbito</a>
-      <a href="#diario">Caderno</a>
+      <a href="#projecto">Texto</a>
+      <a href="#instrumentos">Instrumentos</a>
     </nav>
   </header>
 
@@ -272,9 +293,192 @@
       <p class="method-note"><strong>Nota metodológica:</strong> esta página apresenta a arquitectura temática da investigação. As conclusões sobre o impacto das campanhas só serão publicadas depois da recolha e análise de dados; não serão antecipados resultados nem atribuídas opiniões ao público sem evidência empírica.</p>
     </section>
 
+    
+    <section class="wrap section" id="projecto">
+      <div class="section-heading">
+        <p class="section-index">03 / Texto da monografia</p>
+        <div>
+          <h2>Enquadramento, problema e objectivos.</h2>
+          <p class="section-lead">Versão de trabalho do conteúdo académico. Os capítulos podem ser consultados individualmente; os resultados permanecem reservados até à recolha de dados.</p>
+        </div>
+      </div>
+      <div class="chapter-stack">
+        <details class="chapter" open>
+          <summary><strong>Introdução</strong><span>Contextualização e delimitação +</span></summary>
+          <div class="chapter-body">
+            <p>A marca ocupa uma posição central na comunicação das organizações, uma vez que permite identificar ofertas, diferenciar organizações e reunir associações que se formam na memória dos consumidores. Num ambiente de concorrência e multiplicidade de canais, a simples presença de uma mensagem não garante que esta seja notada, compreendida ou recordada. Por esse motivo, as organizações recorrem a diferentes formas de comunicação, entre as quais publicidade, promoções, eventos, experiências presenciais e interacções digitais.</p>
+            <p>A activação de marca procura aproximar a marca dos seus públicos por meio de experiências e pontos de contacto que podem estimular participação, atenção e formação de associações. Schmitt (1999) destaca a importância das experiências sensoriais, afectivas, cognitivas, comportamentais e relacionais. Brakus, Schmitt e Zarantonello (2009) conceptualizam a experiência de marca a partir de respostas sensoriais, afectivas, intelectuais e comportamentais suscitadas por estímulos relacionados com a marca.</p>
+            <p>A recordação de marca, ou <em>brand recall</em>, representa uma dimensão específica da notoriedade. Keller (1993) distingue a capacidade de recuperar uma marca da memória quando se apresenta uma categoria ou pista de recuperação da capacidade de reconhecer uma marca quando esta é apresentada como estímulo. Esta distinção é essencial para avaliar a eficácia da comunicação.</p>
+            <p>No sector das telecomunicações em Angola, a UNITEL constitui um caso pertinente para observar diferentes formatos de comunicação comercial e institucional. O estudo delimita a análise ao período de Janeiro a Junho de 2026 e à província de Luanda. Os materiais de campanha serão incluídos apenas quando existirem registos datados e verificáveis.</p>
+            <h4>Problema de investigação e pergunta de partida</h4>
+            <p>A exposição a uma campanha não significa necessariamente que o consumidor tenha processado a mensagem ou que consiga recordá-la posteriormente. Do mesmo modo, uma marca pode ser reconhecida devido à utilização diária dos seus serviços, independentemente de uma campanha específica. Torna-se necessário distinguir a notoriedade geral da marca da recordação de campanhas concretas e analisar o papel que as experiências de activação podem desempenhar nesse processo.</p>
+            <p><strong>Pergunta de partida:</strong> Em que medida a exposição às campanhas da UNITEL e o contacto com acções de activação de marca, entre Janeiro e Junho de 2026, se relacionam com a recordação da marca e das campanhas pelos consumidores residentes em Luanda?</p>
+            <h4>Hipóteses</h4>
+            <ol><li>Existe uma associação positiva entre a exposição declarada às campanhas da UNITEL e a capacidade de recordar elementos dessas campanhas.</li><li>Os consumidores que declaram ter participado em experiências ou acções de activação apresentam níveis de recordação superiores aos consumidores que apenas identificam contacto publicitário passivo.</li><li>A frequência de exposição e a clareza dos elementos de identificação da marca estão associadas a maior reconhecimento da campanha.</li><li>A utilização habitual dos serviços da UNITEL e a familiaridade prévia com a marca influenciam a recordação e devem ser consideradas como variáveis de controlo.</li></ol>
+            <h4>Objectivos</h4>
+            <p><strong>Geral:</strong> Analisar a relação entre as campanhas da UNITEL, as acções de activação de marca e o recall dos consumidores residentes em Luanda, no período de Janeiro a Junho de 2026.</p>
+            <p><strong>Específicos:</strong></p>
+            <ul><li>Caracterizar os conceitos de marca, activação, campanhas publicitárias, notoriedade e recall.</li><li>Identificar e classificar materiais e acções de comunicação da UNITEL publicados ou realizados no período.</li><li>Descrever canais, formatos, mensagens e elementos de identificação presentes nas campanhas seleccionadas.</li><li>Medir a recordação espontânea e o reconhecimento assistido da marca e das campanhas junto dos consumidores inquiridos.</li><li>Verificar a associação entre exposição, participação em acções de activação e indicadores de recall.</li><li>Identificar factores alternativos que possam influenciar a recordação, nomeadamente utilização dos serviços e familiaridade prévia.</li><li>Apresentar recomendações fundamentadas para a avaliação da comunicação de marca.</li></ul>
+            <h4>Justificação, delimitação e limitações</h4>
+            <p>A relevância académica decorre da articulação entre comunicação estratégica, experiência de marca e memória do consumidor. No plano profissional, a análise poderá oferecer indicadores úteis para avaliação de campanhas, distinguindo exposição, reconhecimento, recordação espontânea e participação experiencial.</p>
+            <p>A delimitação temporal compreende 1 de Janeiro a 30 de Junho de 2026. A delimitação espacial corresponde à província de Luanda. A unidade de análise do inquérito é o indivíduo; a unidade de análise documental é a peça ou acção de comunicação. Entre as limitações previstas encontram-se a dificuldade de obter dados internos de alcance e investimento, a possível ausência de arquivo completo de activações presenciais, o viés de memória, a amostragem não probabilística e a impossibilidade de estabelecer causalidade robusta num desenho transversal.</p>
+          </div>
+        </details>
+        <details class="chapter">
+          <summary><strong>Capítulo I — Fundamentação teórica</strong><span>Desenvolvimento conceptual +</span></summary>
+          <div class="chapter-body">
+            <h4>1.1. Conceito de marca</h4>
+            <p>A marca pode ser compreendida como um conjunto de elementos identificadores e de significados associados a uma organização, produto ou serviço. Nome, símbolo, logótipo, cores e linguagem permitem identificar a origem de uma oferta, mas o significado da marca não se esgota nos elementos visuais: integra associações, expectativas e experiências acumuladas.</p>
+            <p>Aaker (1991) enquadra o valor da marca como um conjunto de activos e passivos ligados ao nome e ao símbolo, capazes de acrescentar ou retirar valor ao produto ou serviço. Entre os activos encontram-se notoriedade, lealdade, qualidade percebida e associações à marca. Keller (1993) desenvolve a perspectiva do valor da marca baseado no consumidor, segundo a qual o conhecimento da marca compreende notoriedade e imagem. Kotler e Keller (2012) abordam a gestão da marca no quadro da criação de valor, posicionamento e gestão das relações com os consumidores.</p>
+            <h4>1.1.1. Evolução histórica, identidade e imagem</h4>
+            <p>Historicamente, as marcas estiveram associadas à identificação de propriedade, origem e autoria. Com o desenvolvimento dos mercados, da produção em escala e dos meios de comunicação, passaram a desempenhar funções de diferenciação, garantia, posicionamento e construção de reputação. Na actualidade, são também construídas através de experiências digitais, avaliações de utilizadores, interacções em plataformas e contactos presenciais.</p>
+            <p>A identidade corresponde ao conjunto de significados e atributos que a organização pretende construir e comunicar. A imagem corresponde às percepções e associações que os públicos efectivamente formam. As duas dimensões não são equivalentes: a organização pode projectar proximidade, inovação ou confiança, mas os consumidores podem interpretar a comunicação de forma diferente.</p>
+            <h4>1.1.2. Importância da marca no mercado</h4>
+            <p>A marca pode facilitar a identificação de uma oferta, reduzir a incerteza percebida e diferenciar serviços funcionalmente semelhantes. No sector das telecomunicações, a experiência é influenciada também por cobertura, qualidade do serviço, atendimento, preço, facilidade de utilização e resolução de problemas. A recordação de uma marca não deve, por isso, ser interpretada isoladamente como prova de satisfação ou preferência.</p>
+            <h4>1.2. Activação de marca</h4>
+            <p>A activação de marca designa iniciativas orientadas para transformar a presença da marca em contacto significativo com os públicos. Pode incluir eventos, demonstrações, experiências, acções promocionais, interacções digitais, patrocínios participativos e iniciativas comunitárias. O elemento distintivo não é apenas divulgar uma mensagem, mas criar oportunidade de contacto, resposta ou participação.</p>
+            <p>Schmitt (1999) propõe uma abordagem de marketing experiencial centrada em experiências sensoriais, afectivas, cognitivas, comportamentais e relacionais. Brakus et al. (2009) conceptualizam a experiência de marca como respostas sensoriais, afectivas, intelectuais e comportamentais evocadas por estímulos relacionados com o desenho, identidade, comunicação e ambientes da marca. Kotler e Keller (2012) enquadram eventos e experiências como ferramentas de comunicação.</p>
+            <h4>1.2.1. Objectivos, estratégias e envolvimento</h4>
+            <p>As acções de activação podem procurar aumentar visibilidade, estimular experimentação, facilitar a compreensão de uma oferta, incentivar participação, aproximar a organização da comunidade ou reforçar associações. Os formatos incluem activações em pontos de venda, demonstrações, eventos patrocinados, acções comunitárias, experiências digitais e desafios em redes sociais. A classificação deve considerar o grau de participação: exposição passiva, interacção simples, experimentação ou co-criação.</p>
+            <p>O envolvimento deve ser medido por indicadores observáveis: ver, ouvir, experimentar, interagir, participar ou partilhar conteúdos relacionados com uma acção. Não deve ser inferido apenas a partir da simpatia declarada pela marca.</p>
+            <h4>1.3. Recall de marca</h4>
+            <p>Recall, ou recordação de marca, refere-se à capacidade de recuperar o nome de uma marca a partir de uma categoria, necessidade ou outra pista, sem que o nome seja necessariamente apresentado. É diferente do reconhecimento, em que o indivíduo identifica a marca quando esta lhe é mostrada. Keller (1993) distingue estas duas dimensões da notoriedade; Percy e Rossiter (1992) também sublinham a diferença entre estratégias de comunicação orientadas para reconhecimento e para recordação.</p>
+            <p>Aaker (1991) situa a notoriedade como um dos activos do valor da marca e descreve níveis que vão do reconhecimento à recordação e à posição de <em>top of mind</em>. A recordação é especialmente relevante quando o consumidor precisa de recuperar uma marca numa situação de escolha sem ter diante de si uma lista de opções.</p>
+            <h4>1.3.1. Recordação espontânea, reconhecimento e memória</h4>
+            <p>A recordação espontânea é observada quando se solicita ao inquirido que mencione marcas de uma categoria sem apresentar uma lista. A primeira marca mencionada pode ser registada como top of mind, desde que a pergunta e a codificação sejam padronizadas. O reconhecimento assistido é medido quando se apresenta uma lista de nomes, logótipos ou peças e se pergunta quais são familiares.</p>
+            <p>A memória envolve processos de codificação, armazenamento e recuperação. A atenção, relevância pessoal, distintividade, repetição, emoção e contexto podem influenciar a recuperação. A recordação declarada está sujeita a limitações: os participantes podem confundir campanhas, atribuir mensagens a concorrentes ou recordar apenas o benefício anunciado.</p>
+            <h4>1.4. Campanhas publicitárias</h4>
+            <p>Uma campanha publicitária é um conjunto coordenado de mensagens e actividades planeadas para alcançar objectivos definidos junto de públicos específicos, durante determinado período e através de meios seleccionados. Pode combinar publicidade, promoção de vendas, relações públicas, marketing directo, meios digitais, eventos e experiências.</p>
+            <p>Belch e Belch (2018) tratam a comunicação integrada de marketing como processo de planeamento, execução, avaliação e coordenação das ferramentas de comunicação. Kotler e Keller (2012) apresentam a gestão das comunicações de marketing como actividade que articula meios de massa e meios pessoais, incluindo publicidade, promoções, eventos, experiências e comunicação interactiva.</p>
+            <h4>1.4.1. Objectivos, meios e avaliação da eficácia</h4>
+            <p>Os objectivos podem ser informativos, persuasivos, de lembrança, posicionamento ou estímulo à resposta. Os meios podem incluir televisão, rádio, imprensa, publicidade exterior, lojas, pontos de venda, SMS, aplicações, websites e redes sociais. A avaliação pode observar exposição, atenção, compreensão, lembrança, atitude, intenção e comportamento. Estas dimensões não são equivalentes: a recordação não prova, isoladamente, satisfação, adesão ou mudança de operador.</p>
+            <h4>1.5. Relação entre activação de marca e recall</h4>
+            <p>A relação teórica entre activação e recall pode ser explicada pela hipótese de que experiências participativas e distintivas criam pistas de memória e associações que facilitam a recuperação posterior da marca. Contudo, esta relação depende do desenho da acção, atenção, relevância e clareza da identificação da marca. Brakus et al. (2009) oferecem dimensões para medir a experiência; Romaniuk e Sharp (2004) propõem que a saliência da marca envolve a probabilidade de a marca ser notada ou vir à mente em situações de compra.</p>
+            <h4>1.5.1. Modelo conceptual e definições operacionais</h4>
+            <p>O modelo conceptual estabelece a seguinte sequência analítica: (a) características da campanha — canal, frequência, mensagem, distintividade e presença de elementos da marca; (b) contacto/activação — exposição passiva, interacção, experimentação e participação; (c) memória — recordação espontânea, reconhecimento assistido e recordação de elementos da campanha. A relação será analisada considerando variáveis de controlo, como idade, zona de residência, utilização actual da UNITEL, antiguidade de utilização e exposição a campanhas concorrentes.</p>
+            <p><strong>Activação de marca:</strong> conjunto de iniciativas de comunicação que proporcionam contacto interactivo, experimental ou participativo entre a marca e os consumidores, distinguindo-se da exposição meramente passiva.</p>
+            <p><strong>Campanhas publicitárias:</strong> esforços coordenados de comunicação comercial ou institucional, identificáveis por mensagem, período, público e canais, divulgados pela UNITEL durante o recorte temporal.</p>
+            <p><strong>Recall:</strong> capacidade de evocar espontaneamente a marca ou elementos de uma campanha sem apresentação prévia do nome ou da peça, distinguindo-se do reconhecimento assistido.</p>
+            <h4>Definições pessoais da autora</h4>
+            <p>Activação de marca — definição pessoal:</p><div class="definition-space"></div>
+            <p>Campanhas publicitárias — definição pessoal:</p><div class="definition-space"></div>
+            <p>Recall — definição pessoal:</p><div class="definition-space"></div>
+          </div>
+        </details>
+        <details class="chapter">
+          <summary><strong>Capítulo II — Metodologia</strong><span>Desenho e procedimentos +</span></summary>
+          <div class="chapter-body">
+            <h4>2.1. Tipo e abordagem</h4>
+            <p>A investigação é aplicada, exploratória, descritiva e correlacional. É exploratória porque organiza um objecto pouco documentado no contexto delimitado; descritiva porque caracteriza campanhas e respostas; correlacional porque procura verificar associações entre exposição, participação e recordação, sem afirmar causalidade. A abordagem será mista, com predominância quantitativa, combinando questionário estruturado e análise documental.</p>
+            <h4>2.2. Desenho da investigação</h4>
+            <p>O desenho será não experimental e transversal, pois não haverá manipulação das condições de exposição e os dados do questionário serão recolhidos num único período. A análise documental será retrospectiva, considerando materiais publicados ou acções realizadas entre 1 de Janeiro e 30 de Junho de 2026. Este desenho permite identificar associações e padrões, mas não demonstrar que uma campanha causou determinado nível de recordação.</p>
+            <h4>2.3. População, amostra e critérios</h4>
+            <p>A população-alvo é constituída por indivíduos com 18 ou mais anos, residentes na província de Luanda, que utilizem serviços de telecomunicações e possam avaliar a sua exposição a comunicações da UNITEL no período. Propõe-se uma amostra operacional de referência entre 100 e 150 participantes, sujeita à validação do orientador e à capacidade real de recolha. Na ausência de moldura amostral, poderá ser utilizada amostragem não probabilística por conveniência. Este intervalo é uma meta de planeamento, não um número de participantes já inquiridos.</p>
+            <h4>2.4. Técnicas e instrumentos</h4>
+            <p>Serão utilizadas duas técnicas: inquérito por questionário e análise documental. O questionário incluirá perguntas fechadas, escalas de frequência e perguntas abertas de recordação espontânea. A ficha documental registará identificador da peça, designação da campanha, data, fonte, público-alvo, objectivo aparente, mensagem, oferta, canal, elementos da marca, chamada para acção, dimensão participativa e evidência de exposição em Luanda.</p>
+            <h4>2.5. Procedimentos de recolha</h4>
+            <p>Antes da recolha principal, o questionário deverá ser submetido ao orientador e testado num pré-teste para verificar clareza, duração e compreensão. As perguntas de recordação espontânea deverão surgir antes da apresentação de logótipos, slogans, imagens ou nomes de campanhas. A análise documental será realizada em canais oficiais da UNITEL e fontes jornalísticas identificáveis. Cada registo deverá guardar URL, data de consulta, data de publicação e cópia da peça.</p>
+            <h4>2.6. Variáveis e indicadores</h4>
+            <ul><li><strong>Exposição:</strong> contacto declarado, frequência e canal.</li><li><strong>Activação:</strong> interacção, experimentação, participação e presença em evento.</li><li><strong>Recall espontâneo:</strong> primeira marca mencionada, total de marcas e campanha recordada.</li><li><strong>Reconhecimento assistido:</strong> identificação correcta após apresentação de estímulo.</li><li><strong>Familiaridade:</strong> utilização actual, antiguidade e frequência de uso.</li><li><strong>Percepção:</strong> clareza, relevância, distintividade e experiência percebida.</li></ul>
+            <h4>2.7. Análise dos dados</h4>
+            <p>Os dados quantitativos serão organizados numa folha de cálculo ou programa estatístico. Serão calculadas frequências absolutas e relativas, medidas de tendência central quando adequadas e cruzamentos entre exposição, participação e recall. Para variáveis categóricas, poderá ser utilizado o teste do qui-quadrado, desde que os pressupostos sejam cumpridos. A análise documental será descritiva e categorial, agrupando campanhas por tipo — publicitária, promocional, institucional ou experiencial — e por canal.</p>
+            <h4>2.8. Ética e limitações</h4>
+            <p>A participação será voluntária e precedida de informação clara. Não serão recolhidos nomes, números de telefone ou documentos de identificação desnecessários. Os dados serão utilizados exclusivamente para fins académicos e apresentados de forma agregada. A amostragem por conveniência, o desenho transversal, o viés de memória e a ausência de dados internos de alcance serão registados como limitações.</p>
+          </div>
+        </details>
+        <details class="chapter">
+          <summary><strong>Capítulo III — Resultados e discussão</strong><span>Modelo a preencher após recolha +</span></summary>
+          <div class="chapter-body">
+            <div class="pending-note"><strong>Estado:</strong> capítulo ainda não preenchido com resultados. Os campos abaixo são uma estrutura de análise e não representam dados recolhidos.</div>
+            <h4>3.1. Caracterização dos participantes</h4><p>Foram considerados [N] questionários válidos. A faixa etária mais representada foi [faixa], com [n] participantes ([%]). A distribuição territorial deverá indicar as zonas efectivamente representadas e as limitações da amostra.</p>
+            <h4>3.2. Corpus de campanhas</h4><p>O corpus documental final reuniu [N] peças ou acções, distribuídas por [categorias]. Cada campanha será descrita por data, fonte, público, objectivo, mensagem, canal e evidência de realização ou exposição em Luanda.</p>
+            <h4>3.3. Exposição às campanhas</h4><p>A exposição declarada será apresentada por canal, frequência e tipo de contacto. Deverá distinguir-se entre exposição a publicidade, contacto com promoção e participação numa activação. Uma resposta afirmativa genérica não será tratada como prova de exposição a uma peça específica.</p>
+            <h4>3.4. Recordação espontânea e reconhecimento</h4><p>A recordação espontânea será calculada a partir das respostas dadas antes de qualquer estímulo. A taxa de recordação da UNITEL corresponderá ao número de participantes que mencionaram correctamente a marca, dividido pelo número de respostas válidas. A taxa de top of mind corresponderá aos participantes que mencionaram a UNITEL em primeiro lugar. O reconhecimento assistido será calculado separadamente, após apresentação de lista ou peça.</p>
+            <h4>3.5. Relação entre activação e recall</h4><p>Comparar-se-á a recordação entre participantes que declararam participação efectiva em acções interactivas e participantes que apenas referiram exposição passiva. A análise deverá considerar utilização habitual da UNITEL e frequência de exposição. Se não existirem participantes suficientes em alguma categoria, a comparação será apresentada apenas de forma descritiva.</p>
+            <h4>3.6. Discussão e síntese</h4><p>A discussão confrontará os resultados com a literatura do Capítulo I. Uma associação entre participação e recall poderá ser interpretada como compatível com a perspectiva experiencial de Schmitt (1999) e com as dimensões de experiência descritas por Brakus et al. (2009), sem afirmar causalidade exclusiva. As conclusões deverão indicar quais hipóteses receberam apoio, não receberam apoio ou não puderam ser avaliadas.</p>
+          </div>
+        </details>
+        <details class="chapter">
+          <summary><strong>Conclusões e sugestões</strong><span>Fecho académico +</span></summary>
+          <div class="chapter-body">
+            <div class="pending-note">As conclusões empíricas finais serão redigidas depois da análise dos dados. Não se antecipam resultados nesta fase.</div>
+            <p>Como síntese teórica, activação de marca e publicidade são conceitos relacionados, mas não equivalentes. A publicidade pode comunicar sem envolver participação; a activação procura criar interacção, experiência ou resposta. Recall e reconhecimento também devem ser medidos separadamente: evocar uma marca sem pistas é diferente de identificá-la quando apresentada.</p>
+            <h4>Sugestões preliminares</h4>
+            <ul><li>Combinar métricas de alcance com recordação espontânea, reconhecimento assistido, compreensão da mensagem e participação efectiva.</li><li>Apresentar de forma clara e consistente os elementos distintivos da marca nas campanhas.</li><li>Definir previamente objectivos mensuráveis para as activações, registar participantes e avaliar a recordação posterior.</li><li>Realizar estudos longitudinais ou experimentais e utilizar amostras probabilísticas quando existirem condições.</li></ul>
+          </div>
+        </details>
+        <details class="chapter">
+          <summary><strong>Referências bibliográficas</strong><span>Bibliografia de trabalho +</span></summary>
+          <div class="chapter-body reference-list">
+            <p>Aaker, D. A. (1991). <em>Managing brand equity: Capitalizing on the value of a brand name.</em> New York, NY: Free Press.</p>
+            <p>Belch, G. E., &amp; Belch, M. A. (2018). <em>Advertising and promotion: An integrated marketing communications perspective</em> (11th ed.). New York, NY: McGraw-Hill Education.</p>
+            <p>Brakus, J. J., Schmitt, B. H., &amp; Zarantonello, L. (2009). Brand experience: What is it? How do we measure it? And does it affect loyalty? <em>Journal of Marketing, 73</em>(3), 52–68. doi:10.1509/jmkg.73.3.052</p>
+            <p>Creswell, J. W. (2014). <em>Research design: Qualitative, quantitative, and mixed methods approaches</em> (4th ed.). Thousand Oaks, CA: SAGE.</p>
+            <p>Gil, A. C. (2008). <em>Métodos e técnicas de pesquisa social</em> (6.ª ed.). São Paulo, SP: Atlas.</p>
+            <p>Hartnett, N., Romaniuk, J., &amp; Kennedy, R. (2016). Comparing direct and indirect branding in advertising. <em>Australasian Marketing Journal, 24</em>(1), 20–28. doi:10.1016/j.ausmj.2015.12.002</p>
+            <p>Keller, K. L. (1993). Conceptualizing, measuring, and managing customer-based brand equity. <em>Journal of Marketing, 57</em>(1), 1–22. doi:10.1177/002224299305700101</p>
+            <p>Kotler, P., &amp; Armstrong, G. (2018). <em>Principles of marketing</em> (17th ed.). Harlow, England: Pearson.</p>
+            <p>Kotler, P., &amp; Keller, K. L. (2012). <em>Marketing management</em> (14th ed.). Boston, MA: Pearson.</p>
+            <p>Marconi, M. A., &amp; Lakatos, E. M. (2017). <em>Fundamentos de metodologia científica</em> (8.ª ed.). São Paulo, SP: Atlas.</p>
+            <p>Percy, L., &amp; Rossiter, J. R. (1992). A model of brand awareness and brand attitude advertising strategies. <em>Psychology &amp; Marketing, 9</em>(4), 263–274. doi:10.1002/mar.4220090402</p>
+            <p>Romaniuk, J., &amp; Sharp, B. (2004). Conceptualizing and measuring brand salience. <em>Marketing Theory, 4</em>(4), 327–342. doi:10.1177/1470593104047643</p>
+            <p>Schmitt, B. (1999). <em>Experiential marketing: How to get customers to sense, feel, think, act, and relate to your company and brands.</em> New York, NY: Free Press.</p>
+            <p>Vaughan, K., Corsi, A. M., Beal, V., &amp; Sharp, B. (2021). Measuring advertising’s effect on mental availability. <em>International Journal of Market Research, 63</em>(5). doi:10.1177/1470785320955095</p>
+            <p>UNITEL. (2026a). <em>Mais Próxima: Fevereiro–Março 2026</em> [Folheto digital].</p>
+            <p>UNITEL. (2026b). <em>Cartaz Novos Planos</em> [Material publicitário].</p>
+            <p>Marcas em Acção. (2026, 22 de Junho). <em>UNITEL assinala 25 anos com campanha que sorteia 25 viaturas.</em></p>
+            <p><strong>Nota:</strong> bibliografia de trabalho. Dados editoriais e referências das peças digitais serão conferidos antes da versão submetida ao ISA, conforme APA 6.ª edição.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap section" id="instrumentos">
+      <div class="section-heading">
+        <p class="section-index">04 / Instrumentos</p>
+        <div><h2>Questionário e análise documental.</h2><p class="section-lead">Instrumentos propostos para a recolha. O questionário deverá ser validado pelo orientador e pré-testado antes da aplicação definitiva.</p></div>
+      </div>
+      <div class="chapter-stack">
+        <details class="chapter">
+          <summary><strong>Apêndice A — Questionário</strong><span>Instrumento de inquérito +</span></summary>
+          <div class="chapter-body">
+            <p>Este questionário integra uma investigação académica da Licenciatura em Comunicação Social do Instituto Superior de Angola. A participação é voluntária e anónima. As respostas serão utilizadas apenas para fins académicos e analisadas de forma agregada.</p>
+            <ol class="question-list">
+              <li>Tenho 18 ou mais anos, resido em Luanda, compreendi a finalidade do estudo e aceito participar. ( ) Sim ( ) Não.</li>
+              <li>Qual é a sua faixa etária? ( ) 18–24 ( ) 25–34 ( ) 35–44 ( ) 45–54 ( ) 55 ou mais.</li>
+              <li>Em que município/zona de Luanda reside? ____________________.</li>
+              <li>Actualmente utiliza serviços da UNITEL? ( ) Sim ( ) Não ( ) Já utilizei, mas actualmente não.</li>
+              <li>Há quanto tempo utiliza ou utilizou serviços da UNITEL? ( ) Menos de 6 meses ( ) 6–12 meses ( ) 1–3 anos ( ) Mais de 3 anos ( ) Não se aplica.</li>
+              <li><strong>Sem consultar qualquer lista</strong>, que marcas de telecomunicações em Angola consegue mencionar? 1. ____ 2. ____ 3. ____ 4. ____.</li>
+              <li><strong>Sem qualquer ajuda</strong>, recorda-se de alguma campanha da UNITEL comunicada entre Janeiro e Junho de 2026? ( ) Sim ( ) Não ( ) Não tenho a certeza.</li>
+              <li>Se sim, descreva o que recorda: mensagem, oferta, slogan, imagem, evento ou outro elemento. ____________________.</li>
+              <li>Em que meios se recorda de ter visto ou ouvido comunicação da UNITEL nesse período? ( ) TV ( ) Rádio ( ) Redes sociais ( ) Website/app ( ) SMS ( ) Publicidade exterior ( ) Loja ( ) Evento/activação ( ) Outro ( ) Não recordo.</li>
+              <li>Com que frequência estima ter tido contacto com essas comunicações? ( ) Uma vez ( ) Algumas vezes ( ) Semanalmente ( ) Diariamente/quase diariamente ( ) Não sei.</li>
+              <li>Participou em actividade presencial ou digital da UNITEL que exigisse interacção, experimentação ou participação? ( ) Sim ( ) Não ( ) Não sei.</li>
+              <li>Se sim, descreva a actividade e o que fez: ____________________.</li>
+              <li>Depois de observar os materiais apresentados, reconhece algum como tendo visto antes? ( ) Sim ( ) Não ( ) Não tenho a certeza.</li>
+              <li>Que elemento identifica com maior facilidade na comunicação da UNITEL? ( ) Nome ( ) Logótipo ( ) Cores ( ) Slogan ( ) Outro ( ) Não sei.</li>
+              <li>“As campanhas da UNITEL são fáceis de identificar como sendo da marca.” Classifique de 1 (discordo totalmente) a 5 (concordo totalmente).</li>
+              <li>“As experiências ou interacções com a UNITEL ajudam-me a lembrar da marca.” Classifique de 1 (discordo totalmente) a 5 (concordo totalmente).</li>
+              <li>Que aspecto das campanhas da UNITEL considera mais memorável? ____________________.</li>
+            </ol>
+            <div class="pending-note">Regra de aplicação: as perguntas de recordação espontânea devem ser feitas antes de apresentar qualquer lista, imagem ou logótipo. A questão de reconhecimento assistido só aparece depois.</div>
+          </div>
+        </details>
+        <details class="chapter">
+          <summary><strong>Apêndice B — Ficha de análise documental</strong><span>Registo de campanhas +</span></summary>
+          <div class="chapter-body"><ol><li>Código da peça/acção.</li><li>Designação da campanha.</li><li>Data de publicação ou realização.</li><li>Fonte primária e URL.</li><li>Data de consulta.</li><li>Tipo: publicitária, promocional, institucional ou experiencial/activação.</li><li>Público-alvo indicado e objectivo aparente.</li><li>Mensagem principal e oferta/benefício anunciado.</li><li>Canais comprovados e elementos de identificação da marca.</li><li>Chamada para acção e participação exigida ao público.</li><li>Evidência de realização/exposição em Luanda.</li><li>Limites da evidência e observações.</li></ol></div>
+        </details>
+        <details class="chapter">
+          <summary><strong>Apêndice C — Matriz de coerência</strong><span>Objectivos e indicadores +</span></summary>
+          <div class="chapter-body"><ul><li>Caracterizar campanhas — dimensão: campanha — indicadores: tipo, canal, mensagem e data — instrumento: ficha documental.</li><li>Descrever exposição — dimensão: exposição — indicadores: frequência e canal — instrumento: questionário.</li><li>Medir recall espontâneo — dimensão: memória — indicadores: marcas evocadas sem pistas — instrumento: pergunta aberta.</li><li>Medir reconhecimento — dimensão: memória — indicador: identificação após estímulo — instrumento: lista/peça.</li><li>Analisar activação — dimensão: participação — indicadores: interacção e experimentação — instrumentos: questionário e ficha.</li><li>Verificar associação — dimensões: exposição/activação e recall — instrumento: base de dados e análise estatística.</li></ul></div>
+        </details>
+      </div>
+    </section>
+
     <section class="wrap section" id="ambito">
       <div class="scope">
-        <p class="section-index">03 / Âmbito e delimitação</p>
+        <p class="section-index">05 / Âmbito e delimitação</p>
         <div class="scope-copy">
           <h2>Um recorte definido no tempo e no espaço.</h2>
           <p>A investigação concentra-se nas campanhas da UNITEL desenvolvidas ou comunicadas entre Janeiro e Junho de 2026, considerando o contexto de consumo e exposição mediática na província de Luanda.</p>
@@ -290,7 +494,7 @@
 
     <section class="wrap section" id="diario">
       <div class="section-heading">
-        <p class="section-index">04 / Caderno de investigação</p>
+        <p class="section-index">06 / Caderno de investigação</p>
         <div>
           <h2>O percurso da pesquisa.</h2>
           <p class="section-lead">Este espaço acompanhará a construção da monografia: conceitos, instrumentos de recolha, análise das campanhas e conclusões sustentadas pelos dados.</p>
