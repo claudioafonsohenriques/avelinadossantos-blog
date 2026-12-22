@@ -67,6 +67,15 @@
     .concept-number { color: var(--tertiary); font-size: 12px; }
     .concept-list h3 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
     .concept-list p { max-width: 470px; margin: 0; color: var(--secondary); font-size: 14px; line-height: 1.65; }
+    .theory-grid { margin-left: 248px; border-top: 1px solid var(--separator); }
+    .theory-unit { padding: 26px 0; border-bottom: 1px solid var(--separator); }
+    .theory-unit h3 { margin: 0 0 14px; font-size: 21px; font-weight: 620; letter-spacing: -.035em; }
+    .theory-unit > p { max-width: 700px; margin: 0 0 18px; color: var(--secondary); font-size: 14px; line-height: 1.7; }
+    .theory-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+    .theory-topics li { padding: 11px 0; border-top: 1px solid var(--separator); font-size: 13px; line-height: 1.5; }
+    .theory-topics span { display: block; margin-top: 4px; color: var(--secondary); font-size: 12px; }
+    .keyword-note { margin-top: 24px; padding: 18px 0 0; border-top: 1px solid var(--separator); color: var(--secondary); font-size: 13px; line-height: 1.7; }
+    .method-note { margin: 24px 0 0 248px; padding: 18px 0; border-top: 1px solid var(--separator); color: var(--secondary); font-size: 13px; line-height: 1.7; }
     .scope { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 38px; }
     .scope-copy p { max-width: 650px; margin: 0 0 28px; color: var(--secondary); font-size: 15px; line-height: 1.75; }
     .scope-list { margin: 0; padding: 0; border-top: 1px solid var(--separator); }
@@ -99,7 +108,7 @@
       .intro { padding-block: 78px 60px; grid-template-columns: 1fr; gap: 40px; }
       .study-meta { max-width: 480px; }
       .section-heading, .scope { grid-template-columns: 150px minmax(0, 1fr); gap: 25px; }
-      .concept-list, .journal-list { margin-left: 175px; }
+      .concept-list, .journal-list, .theory-grid, .method-note { margin-left: 175px; }
     }
     @media (max-width: 560px) {
       .wrap { width: calc(100% - 36px); }
@@ -114,7 +123,8 @@
       .section { padding-block: 54px; }
       .section-heading, .scope { display: block; }
       .section-index { margin-bottom: 16px; }
-      .concept-list, .journal-list { margin-left: 0; }
+      .concept-list, .journal-list, .theory-grid, .method-note { margin-left: 0; }
+      .theory-topics { grid-template-columns: 1fr; }
       .concept-list li { grid-template-columns: 26px 1fr; gap: 10px 12px; }
       .concept-list p { grid-column: 2; }
       .journal-list summary { grid-template-columns: 1fr 20px; gap: 7px; }
@@ -145,6 +155,7 @@
     </a>
     <nav aria-label="Navegação principal">
       <a href="#investigacao">Investigação</a>
+      <a href="#monografia">Monografia</a>
       <a href="#ambito">Âmbito</a>
       <a href="#diario">Caderno</a>
     </nav>
@@ -198,6 +209,68 @@
       </ol>
     </section>
 
+
+    <section class="wrap section" id="monografia">
+      <div class="section-heading">
+        <p class="section-index">02 / Fundamentação teórica</p>
+        <div>
+          <h2>Da construção da marca à sua permanência na memória.</h2>
+          <p class="section-lead">O capítulo teórico está organizado em cinco eixos que ligam a identidade da marca às experiências de comunicação e à capacidade do consumidor de reconhecer e recordar aquilo que a marca comunica.</p>
+        </div>
+      </div>
+      <div class="theory-grid">
+        <article class="theory-unit">
+          <h3>2.1 · Conceito de marca</h3>
+          <p>Este eixo estabelece a base conceptual para compreender a marca como activo estratégico, sistema de identificação e conjunto de significados construídos nas relações com os públicos.</p>
+          <ul class="theory-topics">
+            <li>Evolução histórica da marca<span>Da identificação de origem à gestão estratégica de significado e valor.</span></li>
+            <li>Identidade e imagem da marca<span>Distinção entre aquilo que a organização procura projectar e aquilo que os públicos efectivamente percepcionam.</span></li>
+            <li>Importância da marca no mercado<span>Diferenciação, confiança, posicionamento e relações de longo prazo.</span></li>
+          </ul>
+        </article>
+        <article class="theory-unit">
+          <h3>2.2 · Activação de marca</h3>
+          <p>Analisa as iniciativas que transformam a comunicação da marca em pontos de contacto, participação e experiências relevantes para os consumidores.</p>
+          <ul class="theory-topics">
+            <li>Conceito e objectivos da activação<span>Finalidades estratégicas, comunicação e aproximação aos públicos.</span></li>
+            <li>Estratégias de activação<span>Acções presenciais, digitais, promocionais, experienciais e integradas.</span></li>
+            <li>Marketing experimental<span>Experiência sensorial, emocional, cognitiva e comportamental.</span></li>
+            <li>Envolvimento do consumidor<span>Atenção, participação, interacção e relação com a marca.</span></li>
+          </ul>
+        </article>
+        <article class="theory-unit">
+          <h3>2.3 · Recall de marca</h3>
+          <p>Explora os mecanismos pelos quais uma marca pode ser recuperada da memória, distinguindo a recordação espontânea do reconhecimento perante estímulos.</p>
+          <ul class="theory-topics">
+            <li>Conceito de recall e notoriedade<span>Recordação espontânea, recordação assistida e presença mental da marca.</span></li>
+            <li>Reconhecimento versus recordação<span>Diferenças de tarefa, estímulo e exigência cognitiva.</span></li>
+            <li>Memória do consumidor<span>Atenção, codificação, armazenamento e recuperação da informação.</span></li>
+            <li>Factores que influenciam a recordação<span>Repetição, distintividade, relevância, emoção, contexto e intervalo temporal.</span></li>
+          </ul>
+        </article>
+        <article class="theory-unit">
+          <h3>2.4 · Campanhas publicitárias</h3>
+          <p>Apresenta a campanha como esforço planeado de comunicação, com objectivos, públicos, mensagens, meios e indicadores de avaliação definidos.</p>
+          <ul class="theory-topics">
+            <li>Conceito e objectivos de campanha<span>Informar, persuadir, lembrar, posicionar e estimular respostas.</span></li>
+            <li>Meios e estratégias de comunicação<span>Publicidade, meios digitais, activações, relações públicas e comunicação integrada.</span></li>
+            <li>Avaliação da eficácia publicitária<span>Exposição, atenção, compreensão, atitude, intenção e recordação.</span></li>
+          </ul>
+        </article>
+        <article class="theory-unit">
+          <h3>2.5 · Relação entre activação de marca e recall</h3>
+          <p>Integra os eixos anteriores para discutir em que condições a experiência promovida por uma activação pode contribuir para a atenção, a elaboração da mensagem e a recordação da marca.</p>
+          <ul class="theory-topics">
+            <li>Experiência do consumidor e memória<span>Como os contactos com a marca podem ser processados e recuperados.</span></li>
+            <li>Activação como aproximação à marca<span>Participação, envolvimento e construção de associações.</span></li>
+            <li>Influência das campanhas na recordação<span>Relação a investigar entre exposição, experiência e lembrança no contexto de Luanda.</span></li>
+          </ul>
+        </article>
+        <div class="keyword-note"><strong>Palavras-chave em desenvolvimento:</strong> Activação de marca; Campanhas publicitárias; Recall. Cada conceito será fundamentado com três autores e, em seguida, terá um espaço reservado para a definição pessoal da autora, conforme a orientação académica recebida.</div>
+      </div>
+      <p class="method-note"><strong>Nota metodológica:</strong> esta página apresenta a arquitectura temática da investigação. As conclusões sobre o impacto das campanhas só serão publicadas depois da recolha e análise de dados; não serão antecipados resultados nem atribuídas opiniões ao público sem evidência empírica.</p>
+    </section>
+
     <section class="wrap section" id="ambito">
       <div class="scope">
         <p class="section-index">02 / Âmbito e delimitação</p>
@@ -216,7 +289,7 @@
 
     <section class="wrap section" id="diario">
       <div class="section-heading">
-        <p class="section-index">03 / Caderno de investigação</p>
+        <p class="section-index">04 / Caderno de investigação</p>
         <div>
           <h2>O percurso da pesquisa.</h2>
           <p class="section-lead">Este espaço acompanhará a construção da monografia: conceitos, instrumentos de recolha, análise das campanhas e conclusões sustentadas pelos dados.</p>
