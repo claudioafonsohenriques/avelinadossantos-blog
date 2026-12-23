@@ -2349,8 +2349,8 @@
       }finally{button.disabled=false;}
     }
 
-    document.addEventListener('click',event=>{
-      if(!siteTextEditMode)return;
+    document.addEventListener('dblclick',event=>{
+      if(currentUser?.app_metadata?.role!=='admin')return;
       const target=event.target.closest('[data-site-text-key]');
       if(!target)return;
       event.preventDefault();
@@ -2532,7 +2532,7 @@
         $('blog-auth-view').hidden=true;
         $('blog-admin-view').hidden=false;
         $('blog-admin-identity').textContent='Sessão: '+currentUser.email+' · '+currentUser.app_metadata.role;
-        setSiteTextEditMode(false);
+        setSiteTextEditMode(true);
         try{await loadAdminData();}
         catch(err){showFeedback('blog-save-feedback','A sessão foi iniciada, mas não foi possível carregar os conteúdos: '+(err?.message||'erro desconhecido'));}
       }catch(error){
@@ -2543,7 +2543,7 @@
       }finally{button.disabled=false;}
     });
 
-    $('blog-logout').addEventListener('click',async()=>{await blogClient.auth.signOut();currentUser=null;setSiteTextEditMode(false);$('blog-admin-view').hidden=true;$('blog-auth-view').hidden=false;$('blog-login-password').value='';});
+    $('blog-logout').addEventListener('click',async()=>{await blogClient.auth.signOut();currentUser=null;setSiteTextEditMode(true);$('blog-admin-view').hidden=true;$('blog-auth-view').hidden=false;$('blog-login-password').value='';});
     $('blog-text-edit-toggle').addEventListener('click',()=>{
       const next=!siteTextEditMode;
       if(next)closeEditor();
