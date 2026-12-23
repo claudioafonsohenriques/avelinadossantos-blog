@@ -195,6 +195,35 @@
     .media-note{margin:24px 0 0 248px;padding:16px 18px;background:var(--surface);border-radius:12px;color:var(--secondary);font-size:12px;line-height:1.7}
     @media(max-width:820px){.media-intro,.media-grid,.media-note{margin-left:175px}}
     @media(max-width:560px){.media-intro,.media-grid,.media-note{margin-left:0}.media-grid{grid-template-columns:1fr}.media-wide{grid-column:auto}}
+\n
+    .media-intro{max-width:760px;margin:0 0 28px 248px;color:var(--secondary);font-size:14px;line-height:1.75}
+    .media-grid{margin-left:248px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+    .media-card{min-width:0;border-top:1px solid var(--separator);padding-top:16px}
+    .media-card h3{font-size:18px;line-height:1.35;letter-spacing:-.025em;margin:0 0 12px}
+    .media-card p{font-size:13px;line-height:1.7;color:var(--secondary);margin:10px 0}
+    .media-frame,.player-screen{position:relative;width:100%;aspect-ratio:16/9;background:#111;overflow:hidden;border-radius:12px}
+    .media-frame img{display:block;width:100%;height:100%;object-fit:cover;border:0}
+    .media-meta{font-size:11px!important;color:var(--tertiary)!important}
+    .media-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+    .media-links a{font-size:12px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+    .media-wide{grid-column:1/-1}
+    .media-note{margin:24px 0 0 248px;padding:16px 18px;background:var(--surface);border-radius:12px;color:var(--secondary);font-size:12px;line-height:1.7}
+    .own-player{width:100%;min-width:0;background:#101114;border-radius:12px;overflow:hidden;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+    .player-screen{border-radius:0}
+    .youtube-host,.youtube-host iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .player-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;border:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.52));color:#fff;font:600 13px inherit;cursor:pointer}
+    .play-symbol{display:grid;place-items:center;width:58px;height:58px;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(0,0,0,.36);font-size:22px;padding-left:4px;backdrop-filter:blur(8px)}
+    .player-overlay[hidden]{display:none}
+    .player-controls{display:flex;align-items:center;gap:12px;padding:11px 13px;background:#17191d}
+    .player-controls button{flex:0 0 34px;width:34px;height:34px;border:0;border-radius:50%;background:#30343a;color:#fff;font-size:14px;cursor:pointer}
+    .player-controls button:focus-visible,.player-overlay:focus-visible,.player-seek:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    .player-time{flex:0 0 auto;min-width:82px;color:#d8d8dc;font-size:11px;font-variant-numeric:tabular-nums}
+    .player-seek{min-width:0;flex:1;accent-color:#d7d7d7;cursor:pointer}
+    .player-fullscreen{font-size:19px!important}
+    .media-wide{grid-column:1/-1}
+    @media(max-width:820px){.media-intro,.media-grid,.media-note{margin-left:175px}.media-grid{grid-template-columns:minmax(0,1fr)}.media-wide{grid-column:auto}}
+    @media(max-width:560px){.media-intro,.media-grid,.media-note{margin-left:0}.media-grid{grid-template-columns:minmax(0,1fr);gap:24px}.media-card{width:100%;min-width:0}.player-controls{gap:8px;padding:9px}.player-time{min-width:76px;font-size:10px}.player-controls button{width:32px;height:32px;flex-basis:32px}}
+    @media(prefers-reduced-motion:reduce){.player-overlay{transition:none}}
 \n  </style>
 </head>
 <body>
@@ -583,12 +612,40 @@
           </div>
         </details>
         <details class="chapter">
-          <summary><strong>Conclusões e sugestões</strong><span>Fecho académico +</span></summary>
+          <summary><strong>Conclusões e sugestões</strong><span>Síntese crítica e recomendações +</span></summary>
           <div class="chapter-body">
-            <div class="pending-note">As conclusões empíricas finais serão redigidas depois da análise dos dados. Não se antecipam resultados nesta fase.</div>
-            <p>Como síntese teórica, activação de marca e publicidade são conceitos relacionados, mas não equivalentes. A publicidade pode comunicar sem envolver participação; a activação procura criar interacção, experiência ou resposta. Recall e reconhecimento também devem ser medidos separadamente: evocar uma marca sem pistas é diferente de identificá-la quando apresentada.</p>
-            <h4>Sugestões preliminares</h4>
-            <ul><li>Combinar métricas de alcance com recordação espontânea, reconhecimento assistido, compreensão da mensagem e participação efectiva.</li><li>Apresentar de forma clara e consistente os elementos distintivos da marca nas campanhas.</li><li>Definir previamente objectivos mensuráveis para as activações, registar participantes e avaliar a recordação posterior.</li><li>Realizar estudos longitudinais ou experimentais e utilizar amostras probabilísticas quando existirem condições.</li></ul>
+            <div class="pending-note"><strong>Estado científico desta secção.</strong> Apresenta-se uma síntese teórico-documental e recomendações preliminares. As conclusões empíricas sobre a relação entre exposição, activação e recall permanecem deliberadamente em aberto até à aplicação do questionário, tratamento dos dados e discussão dos resultados. Não se atribuem comportamentos, opiniões ou efeitos aos consumidores sem evidência recolhida.</div>
+            <h4>Conclusões teórico-conceptuais provisórias</h4>
+            <p><strong>1. A presença da marca não equivale à sua recordação.</strong> Uma campanha pode alcançar um público numeroso sem garantir atenção, compreensão, codificação ou recuperação posterior da mensagem. Por isso, métricas de distribuição — como alcance, impressões e visualizações — descrevem oportunidades de contacto, mas não substituem indicadores de memória. A avaliação deve distinguir exposição potencial, exposição efectivamente percebida e recordação demonstrada.</p>
+            <p><strong>2. Activação e publicidade cumprem funções relacionadas, mas distintas.</strong> A publicidade pode informar, persuadir e construir associações sem exigir participação directa. A activação, por sua vez, procura transformar o contacto numa experiência, interacção ou acção observável. Todavia, a participação não constitui, por si só, prova de eficácia: uma actividade pode ser agradável ou gerar adesão sem que os participantes identifiquem correctamente a marca, compreendam a mensagem ou a recordem posteriormente.</p>
+            <p><strong>3. Recall, reconhecimento e notoriedade não devem ser tratados como sinónimos.</strong> A recordação espontânea exige que o participante recupere a marca ou campanha sem que lhe seja apresentada uma pista visual ou nominal. O reconhecimento assistido ocorre perante estímulos ou opções. A notoriedade geral pode resultar de utilização habitual, presença histórica ou comunicação acumulada; não demonstra, isoladamente, que uma campanha específica foi lembrada. A separação destes indicadores é indispensável para evitar conclusões inflacionadas.</p>
+            <p><strong>4. A experiência só contribui para a memória quando se converte em associação recuperável.</strong> A literatura analisada sugere que atenção, envolvimento, significado, clareza da ligação à marca e pistas de recuperação podem condicionar a formação e recuperação de memórias. Uma experiência intensa, mas pouco atribuível à marca, pode ser lembrada como evento sem que o anunciante seja correctamente identificado. A articulação entre actividade, mensagem e sinais distintivos deve, portanto, ser considerada na análise.</p>
+            <p><strong>5. A familiaridade prévia e o contexto competitivo são explicações alternativas relevantes.</strong> A utilização habitual dos serviços da UNITEL, a frequência de contacto com a marca, a exposição a concorrentes, a idade, os hábitos mediáticos e a recordação anterior podem influenciar as respostas. Sem controlar ou, pelo menos, descrever estas condições, corre-se o risco de atribuir à activação um efeito que pode decorrer de familiaridade acumulada ou de outros contactos de comunicação.</p>
+            <p><strong>6. O corpus documental permite caracterizar iniciativas, não medir o seu efeito na população.</strong> Cartazes, publicações institucionais, notícias e vídeos ajudam a reconstruir datas, mensagens, formatos e alguns contextos de realização. Contudo, a existência de uma publicação não comprova que cada residente de Luanda a tenha visto; uma fotografia não mede a atenção; uma notícia sobre um evento não demonstra recordação. A evidência documental deve ser cruzada com dados primários e identificada segundo a sua origem e força probatória.</p>
+            <p><strong>7. O desenho metodológico condiciona o alcance das conclusões.</strong> Um inquérito transversal, sobretudo com amostragem por conveniência, permite descrever respostas e explorar associações entre variáveis no grupo observado. Não permite, por si só, demonstrar causalidade nem generalizar automaticamente os resultados a todos os residentes de Luanda. A linguagem final deverá reflectir exactamente essa capacidade inferencial.</p>
+            <h4>Conclusão integradora a consolidar após a recolha</h4>
+            <p>A questão central não consiste apenas em saber se os consumidores conhecem a UNITEL, mas em apurar que campanhas conseguem evocar, que elementos recordam, que contactos identificam e se conseguem atribuir correctamente a mensagem à marca. A resposta deverá resultar da triangulação entre análise documental, recordação espontânea, reconhecimento assistido, exposição declarada, participação em activações e familiaridade prévia. Só depois dessa triangulação será possível responder, com prudência, à pergunta de partida e avaliar o apoio empírico de cada hipótese.</p>
+            <h4>Sugestões dirigidas à comunicação e à gestão de marca</h4>
+            <ol>
+              <li><strong>Definir objectivos de memória antes da campanha.</strong> Para além de alcance e participação, estabelecer metas observáveis para recordação espontânea, reconhecimento correcto, compreensão da mensagem e atribuição à marca.</li>
+              <li><strong>Garantir atribuição inequívoca.</strong> Integrar de forma coerente nome, identidade visual, assinatura, produto e mensagem ao longo da experiência, evitando que o público recorde a actividade sem recordar quem a promoveu.</li>
+              <li><strong>Desenhar experiências com significado para o público.</strong> A mecânica da activação deve estar ligada a uma necessidade, benefício ou contexto reconhecível; novidade e espectáculo, isoladamente, não asseguram memória relevante.</li>
+              <li><strong>Combinar contacto presencial e continuidade digital.</strong> Preparar antes, durante e depois da activação: convocatória clara, experiência consistente, conteúdo de seguimento e pistas que facilitem a recuperação da mensagem.</li>
+              <li><strong>Medir em momentos distintos.</strong> Aplicar uma medição imediata e outra diferida, por exemplo após uma ou mais semanas, para distinguir lembrança de curto prazo de retenção posterior. Os intervalos devem ser definidos e mantidos de forma consistente.</li>
+              <li><strong>Separar participação de eficácia.</strong> Registar participantes e interacções, mas avaliar também a qualidade da experiência, a compreensão, a identificação correcta do anunciante e a recordação da mensagem.</li>
+              <li><strong>Documentar cada iniciativa.</strong> Arquivar versões finais das peças, datas, locais, canais, público previsto, mecânica, registos de execução e indicadores, respeitando consentimento, privacidade e direitos de imagem.</li>
+            </ol>
+            <h4>Sugestões para futuras investigações</h4>
+            <ol>
+              <li>Alargar a amostra e, quando exista uma moldura adequada, recorrer a procedimentos probabilísticos que melhorem a representatividade territorial e sociodemográfica.</li>
+              <li>Realizar estudos longitudinais ou medições pré e pós-campanha, com grupos de comparação quando viável, para aproximar a análise de inferências sobre efeito.</li>
+              <li>Testar experimentalmente versões de peças com diferentes níveis de proeminência da marca, clareza da mensagem e pistas de recuperação.</li>
+              <li>Comparar formatos presenciais, digitais, promocionais e institucionais sem os agrupar indiscriminadamente sob a designação de activação.</li>
+              <li>Investigar diferenças por faixa etária, padrão de utilização de telecomunicações, frequência de exposição e familiaridade com a marca, desde que o tamanho amostral permita análises estáveis.</li>
+              <li>Complementar o questionário com entrevistas ou grupos focais para compreender por que razão determinadas mensagens são lembradas, confundidas ou esquecidas.</li>
+            </ol>
+            <h4>Critério para redigir a versão definitiva</h4>
+            <p>Na versão final, cada conclusão deverá corresponder a um objectivo e apoiar-se num resultado apresentado no capítulo de análise. As hipóteses serão classificadas como apoiadas, não apoiadas ou inconclusivas, de acordo com os dados e os pressupostos dos testes utilizados. Recomendações que não decorram directamente dos resultados serão identificadas como implicações teóricas ou propostas para investigação futura.</p>
           </div>
         </details>
         <details class="chapter">
@@ -651,49 +708,53 @@
       <div class="section-heading">
         <p class="section-index">04 / Arquivo multimédia</p>
         <div>
-          <h2>As campanhas também se observam.</h2>
-          <p class="section-lead">Registo audiovisual e visual das iniciativas documentadas no período em análise. Os materiais podem ser visualizados nesta página, sem perder a ligação à fonte original.</p>
+          <h2>Ver, ouvir e analisar as campanhas.</h2>
+          <p class="section-lead">Arquivo audiovisual e visual das iniciativas documentadas. Os vídeos podem ser reproduzidos directamente nesta página, num leitor integrado e adaptável a ecrãs pequenos.</p>
         </div>
       </div>
-      <p class="media-intro">Este arquivo reúne materiais publicados por entidades institucionais, pela UNITEL e por órgãos de comunicação. Cada peça é identificada pelo seu tipo: fotografia do evento, material gráfico de campanha ou reportagem audiovisual. A distinção evita tratar uma peça promocional como se fosse uma fotografia da activação realizada.</p>
+      <p class="media-intro">Os materiais são apresentados com identificação da fonte, data e natureza documental. Os vídeos utilizam a transmissão oficial do YouTube, mas a interface de reprodução, os controlos essenciais e a apresentação responsiva estão integrados no desenho desta página. As imagens continuam alojadas nos respectivos publicadores.</p>
       <div class="media-grid">
         <article class="media-card">
           <h3>101.ª Feira da Saúde UNITEL</h3>
           <div class="media-frame"><img src="https://marcasemaccao.com/meawp52024/2026/03/UNITEL-realiza-101.a-Feira-da-Saude-em-Luanda-780x470.png" alt="Material gráfico da 101.ª edição da Feira da Saúde UNITEL" loading="lazy"></div>
-          <p>Material gráfico de divulgação da iniciativa realizada em 7 de Março de 2026, no Pátio do Comando Provincial da Polícia, município de Luanda. A imagem é uma peça gráfica de campanha, não uma fotografia do atendimento.</p>
-          <p class="media-meta">Fonte da imagem: Marcas em Acção · Publicação de 6 de Março de 2026.</p>
-          <div class="media-links"><a href="https://marcasemaccao.com/2026/03/06/unitel-realiza-101-a-feira-da-saude-em-luanda/" target="_blank" rel="noopener">Consultar reportagem e contexto</a></div>
+          <p>Peça gráfica de divulgação da iniciativa realizada em 7 de Março de 2026, no Pátio do Comando Provincial da Polícia, município de Luanda. Trata-se de material promocional, não de fotografia do atendimento.</p>
+          <p class="media-meta">Marcas em Acção · 6 de Março de 2026.</p>
+          <div class="media-links"><a href="https://marcasemaccao.com/2026/03/06/unitel-realiza-101-a-feira-da-saude-em-luanda/" target="_blank" rel="noopener">Fonte e enquadramento documental</a></div>
         </article>
-        <article class="media-card">
+        <article class="media-card media-video">
           <h3>Feira da Saúde — reportagem audiovisual</h3>
-          <div class="media-frame"><iframe src="https://www.youtube-nocookie.com/embed/S1guxyxoSvI?rel=0" title="Angola Press — Unitel Health Fair assists 700 people in Luanda" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <p>Reportagem da Angola Press publicada em 7 de Março de 2026. A descrição refere a assistência prevista para 700 pessoas; esse número não deve ser interpretado como contagem final confirmada de beneficiários.</p>
-          <p class="media-meta">Fonte: Angola Press · YouTube · 7 de Março de 2026.</p>
-          <div class="media-links"><a href="https://www.youtube.com/watch?v=S1guxyxoSvI" target="_blank" rel="noopener">Abrir vídeo na fonte original</a></div>
+          <div class="own-player" data-video="health" data-youtube-id="S1guxyxoSvI">
+            <div class="player-screen"><div id="yt-health" class="youtube-host" title="Reportagem Angola Press sobre a Feira da Saúde UNITEL"></div><button class="player-overlay" type="button" aria-label="Reproduzir reportagem da Feira da Saúde"><span class="play-symbol">▶</span><span>Reproduzir vídeo</span></button></div>
+            <div class="player-controls"><button class="player-toggle" type="button" aria-label="Reproduzir vídeo">▶</button><span class="player-time">0:00 / 0:00</span><input class="player-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Progresso do vídeo"><button class="player-fullscreen" type="button" aria-label="Ecrã inteiro">⛶</button></div>
+          </div>
+          <p>Reportagem da Angola Press publicada em 7 de Março de 2026. A descrição da publicação refere assistência prevista para 700 pessoas; esse número não deve ser interpretado como total final de beneficiários confirmado.</p>
+          <p class="media-meta">Angola Press · YouTube · 7 de Março de 2026.</p>
         </article>
         <article class="media-card">
           <h3>UNITEL no ANGOTIC 2026</h3>
-          <div class="media-frame"><img src="https://marcasemaccao.com/meawp52024/2026/06/UNITEL-aposta-em-IA-e-conectividade-no-Angotic-2026-780x470.png" alt="Stand da UNITEL no ANGOTIC 2026, no CCTA" loading="lazy"></div>
-          <p>Imagem publicada na cobertura do ANGOTIC 2026, realizado de 11 a 13 de Junho no Centro de Convenções de Talatona. A participação incluiu demonstrações de soluções digitais, cloud, UNITEL Money e cibersegurança.</p>
-          <p class="media-meta">Fonte da imagem: Marcas em Acção · 11 de Junho de 2026.</p>
-          <div class="media-links"><a href="https://marcasemaccao.com/2026/06/11/unitel-destaca-ia-e-conectividade-no-angotic-2026/" target="_blank" rel="noopener">Consultar cobertura editorial</a><a href="https://pt.linkedin.com/posts/unitel_unitelangola-angotic2026-inteligenciaartificial-activity-7470928774637707264-Qltm" target="_blank" rel="noopener">Publicação oficial UNITEL</a></div>
+          <div class="media-frame"><img src="https://marcasemaccao.com/meawp52024/2026/06/UNITEL-aposta-em-IA-e-conectividade-no-Angotic-2026-780x470.png" alt="Imagem da participação da UNITEL no ANGOTIC 2026, no CCTA" loading="lazy"></div>
+          <p>Imagem publicada na cobertura do ANGOTIC 2026, realizado de 11 a 13 de Junho no Centro de Convenções de Talatona. A participação incluiu apresentação de soluções digitais, cloud, UNITEL Money e cibersegurança.</p>
+          <p class="media-meta">Marcas em Acção · 11 de Junho de 2026.</p>
+          <div class="media-links"><a href="https://marcasemaccao.com/2026/06/11/unitel-destaca-ia-e-conectividade-no-angotic-2026/" target="_blank" rel="noopener">Cobertura editorial</a><a href="https://pt.linkedin.com/posts/unitel_unitelangola-angotic2026-inteligenciaartificial-activity-7470928774637707264-Qltm" target="_blank" rel="noopener">Publicação oficial UNITEL</a></div>
         </article>
-        <article class="media-card">
-          <h3>ANGOTIC 2026 — reportagem em vídeo</h3>
-          <div class="media-frame"><iframe src="https://www.youtube-nocookie.com/embed/DCsJAwiiQI8?rel=0" title="Reportagem sobre assinatura de memorando entre UNITEL, Angola Telecom e GGPEN no ANGOTIC 2026" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-          <p>Reportagem publicada em 29 de Junho de 2026 sobre a assinatura de um memorando no contexto do ANGOTIC 2026. O vídeo documenta um momento institucional associado ao evento, não a totalidade da experiência do stand.</p>
-          <p class="media-meta">Fonte: YouTube · 29 de Junho de 2026.</p>
-          <div class="media-links"><a href="https://www.youtube.com/watch?v=DCsJAwiiQI8" target="_blank" rel="noopener">Abrir vídeo na fonte original</a></div>
+        <article class="media-card media-video">
+          <h3>ANGOTIC 2026 — reportagem institucional</h3>
+          <div class="own-player" data-video="angotic" data-youtube-id="DCsJAwiiQI8">
+            <div class="player-screen"><div id="yt-angotic" class="youtube-host" title="Reportagem sobre memorando institucional no contexto do ANGOTIC 2026"></div><button class="player-overlay" type="button" aria-label="Reproduzir reportagem do ANGOTIC"><span class="play-symbol">▶</span><span>Reproduzir vídeo</span></button></div>
+            <div class="player-controls"><button class="player-toggle" type="button" aria-label="Reproduzir vídeo">▶</button><span class="player-time">0:00 / 0:00</span><input class="player-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Progresso do vídeo"><button class="player-fullscreen" type="button" aria-label="Ecrã inteiro">⛶</button></div>
+          </div>
+          <p>Reportagem publicada em 29 de Junho de 2026 sobre a assinatura de um memorando entre entidades do sector no contexto do ANGOTIC. Documenta um momento institucional associado ao evento, não a totalidade da experiência do stand UNITEL.</p>
+          <p class="media-meta">YouTube · 29 de Junho de 2026.</p>
         </article>
         <article class="media-card media-wide">
           <h3>UNITEL GO Challenge — encontro na UnIA</h3>
           <div class="media-frame" style="max-width:560px"><img src="https://unia.ao/wp-content/uploads/2026/01/UnIA-em-parceria-com-a-UNITEL.jpg" alt="Cartaz do encontro UNITEL GO Challenge divulgado pela Universidade Independente de Angola" loading="lazy"></div>
-          <p>Cartaz publicado pela Universidade Independente de Angola para o encontro de 19 de Janeiro de 2026, no Auditório Horácio Chimuco. A imagem identifica a iniciativa e a parceria; não constitui registo fotográfico da participação dos estudantes.</p>
-          <p class="media-meta">Fonte: Universidade Independente de Angola · página institucional do evento.</p>
-          <div class="media-links"><a href="https://unia.ao/event/unitel-go-challenge/" target="_blank" rel="noopener">Consultar página institucional do evento</a></div>
+          <p>Cartaz institucional do encontro de 19 de Janeiro de 2026, no Auditório Horácio Chimuco. Identifica a iniciativa e a parceria, mas não constitui registo fotográfico da participação dos estudantes.</p>
+          <p class="media-meta">Universidade Independente de Angola · página institucional do evento.</p>
+          <div class="media-links"><a href="https://unia.ao/event/unitel-go-challenge/" target="_blank" rel="noopener">Página institucional do evento</a></div>
         </article>
       </div>
-      <div class="media-note"><strong>Nota de direitos e integridade documental:</strong> os vídeos são reproduzidos através do leitor oficial do YouTube e as imagens permanecem alojadas nos respectivos sites de origem. A reprodução incorporada depende da disponibilidade e das permissões definidas pelos publicadores. As fontes, datas e limitações de cada peça devem acompanhar qualquer utilização académica; a presença de um material no arquivo não prova, por si só, exposição individual nem efeito sobre o recall.</div>
+      <div class="media-note"><strong>Nota técnica e documental:</strong> os controlos personalizados comandam os leitores oficiais incorporados; a reprodução depende de ligação à Internet e de o vídeo continuar disponível e autorizado para incorporação pelo publicador. O player não descarrega nem re-hospeda os ficheiros. As imagens permanecem alojadas nas fontes originais. A inclusão de qualquer peça não prova exposição individual, participação ou efeito sobre o recall.</div>
     </section>
 \n    <section class="wrap section" id="ambito">
       <div class="scope">
@@ -744,5 +805,95 @@
     </div>
     <a class="back-top" href="#inicio">Voltar ao início ↑</a>
   </footer>
-</body>
+
+<script>
+(function(){
+  'use strict';
+  var players = {};
+  var apiReady = false;
+  var pending = [];
+  function fmt(value){
+    if(!isFinite(value)||value<0) value=0;
+    var m=Math.floor(value/60), s=Math.floor(value%60);
+    return m+':'+String(s).padStart(2,'0');
+  }
+  function loadApi(){
+    if(window.YT && window.YT.Player){ apiReady=true; initPending(); return; }
+    if(document.querySelector('script[data-youtube-iframe-api]')) return;
+    var tag=document.createElement('script');
+    tag.src='https://www.youtube.com/iframe_api';
+    tag.async=true;
+    tag.dataset.youtubeIframeApi='true';
+    document.head.appendChild(tag);
+  }
+  function initPending(){
+    while(pending.length) createPlayer(pending.shift());
+  }
+  window.onYouTubeIframeAPIReady=function(){ apiReady=true; initPending(); };
+  function createPlayer(root){
+    if(root.dataset.initialized==='true') return;
+    root.dataset.initialized='true';
+    var key=root.dataset.video;
+    var id=root.dataset.youtubeId;
+    var host=root.querySelector('.youtube-host');
+    var overlay=root.querySelector('.player-overlay');
+    var toggle=root.querySelector('.player-toggle');
+    var seek=root.querySelector('.player-seek');
+    var time=root.querySelector('.player-time');
+    var full=root.querySelector('.player-fullscreen');
+    var player;
+    var duration=0, tick=null;
+    function state(isPlaying){
+      toggle.textContent=isPlaying?'Ⅱ':'▶';
+      toggle.setAttribute('aria-label',isPlaying?'Pausar vídeo':'Reproduzir vídeo');
+      overlay.hidden=isPlaying;
+    }
+    function update(){
+      if(!player||typeof player.getCurrentTime!=='function') return;
+      var now=player.getCurrentTime()||0;
+      duration=player.getDuration()||duration;
+      seek.value=duration?String(Math.round(now/duration*1000)):'0';
+      time.textContent=fmt(now)+' / '+fmt(duration);
+    }
+    player=new YT.Player(host,{
+      videoId:id,
+      playerVars:{controls:0,rel:0,playsinline:1,iv_load_policy:3,disablekb:1,fs:0,modestbranding:1,enablejsapi:1},
+      events:{
+        onReady:function(){duration=player.getDuration()||0;update();},
+        onStateChange:function(e){
+          var playing=e.data===YT.PlayerState.PLAYING;
+          state(playing);
+          if(playing){if(tick)clearInterval(tick);tick=setInterval(update,500);}
+          else {if(tick)clearInterval(tick);tick=null;update();}
+        },
+        onError:function(){time.textContent='Vídeo indisponível';}
+      }
+    });
+    function playPause(){
+      if(!player||!player.getPlayerState) return;
+      if(player.getPlayerState()===YT.PlayerState.PLAYING) player.pauseVideo();
+      else player.playVideo();
+    }
+    overlay.addEventListener('click',playPause);
+    toggle.addEventListener('click',playPause);
+    seek.addEventListener('input',function(){
+      if(!duration) return;
+      var target=(Number(seek.value)/1000)*duration;
+      time.textContent=fmt(target)+' / '+fmt(duration);
+    });
+    seek.addEventListener('change',function(){
+      if(duration) player.seekTo((Number(seek.value)/1000)*duration,true);
+    });
+    full.addEventListener('click',function(){
+      var screen=root.querySelector('.player-screen');
+      if(document.fullscreenElement){document.exitFullscreen();}
+      else if(screen.requestFullscreen){screen.requestFullscreen();}
+    });
+    players[key]=player;
+  }
+  document.querySelectorAll('.own-player').forEach(function(root){
+    if(apiReady) createPlayer(root); else {pending.push(root);loadApi();}
+  });
+})();
+</script>\n</body>
 </html>
