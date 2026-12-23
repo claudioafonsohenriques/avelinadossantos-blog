@@ -2164,7 +2164,7 @@
 
     async function loadAdminData(){
       const [postResult,categoryResult]=await Promise.all([
-        blogClient.from('posts').select('id,title,slug,excerpt,content,status,published_at,cover_image_path,category_id,categories(name)').order('updated_at',{ascending:false}),
+        blogClient.from('posts').select('id,title,slug,excerpt,content,status,published_at,cover_image_path,category_id,categories(name),post_tags(tags(name)))'.order('updated_at',{ascending:false}),
         blogClient.from('categories').select('id,name,slug').order('name')
       ]);
       if(postResult.error||categoryResult.error)throw new Error(postResult.error?.message||categoryResult.error?.message||'Falha ao carregar dados.');
@@ -2182,7 +2182,7 @@
       const p=posts.find(item=>item.id===id);if(!p)return;
       $('blog-post-id').value=p.id;$('blog-post-title').value=p.title;$('blog-post-excerpt').value=p.excerpt||'';
       $('blog-post-category').value=p.category_id||'';$('blog-post-content').value=p.content||'';
-      $('blog-post-status').value=p.status;$('blog-post-tags').value='';
+      $('blog-post-status').value=p.status;$('blog-post-tags').value=(p.post_tags||[]).map(link=>link.tags?.name).filter(Boolean).join(', ');
       $('blog-delete-post').hidden=false;showFeedback('blog-save-feedback','');
     }
     $('blog-new-post').addEventListener('click',resetPostForm);
@@ -2224,7 +2224,8 @@
         if(existing){const result=await blogClient.from('posts').update(record).eq('id',existing.id).select().single();if(result.error)throw result.error;saved=result.data;}
         else{const result=await blogClient.from('posts').insert(record).select().single();if(result.error)throw result.error;saved=result.data;}
         const tagNames=$('blog-post-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
-        if(tagNames.length){const tagIds=[];for(const name of tagNames){const slug=slugify(name);const tag=await blogClient.from('tags').upsert({name,slug},{onConflict:'slug'}).select('id').single();if(tag.error)throw tag.error;tagIds.push(tag.data.id);}await blogClient.from('post_tags').delete().eq('post_id',saved.id);const links=await blogClient.from('post_tags').insert(tagIds.map(tag_id=>({post_id:saved.id,tag_id})));if(links.error)throw links.error;}
+        const removedLinks=await blogClient.from('post_tags').delete().eq('post_id',saved.id);if(removedLinks.error)throw removedLinks.error;
+        if(tagNames.length){const tagIds=[];for(const name of tagNames){const slug=slugify(name);const tag=await blogClient.from('tags').upsert({name,slug},{onConflict:'slug'}).select('id').single();if(tag.error)throw tag.error;tagIds.push(tag.data.id);}const links=await blogClient.from('post_tags').insert([...new Set(tagIds)].map(tag_id=>({post_id:saved.id,tag_id})));if(links.error)throw links.error;}
         resetPostForm();await loadAdminData();showFeedback('blog-save-feedback','Publicação guardada com sucesso.',true);
       }catch(err){showFeedback('blog-save-feedback',err.message||'Não foi possível guardar a publicação.');}
       finally{save.disabled=false;}
