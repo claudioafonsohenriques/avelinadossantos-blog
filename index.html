@@ -889,6 +889,50 @@
       .masthead nav{gap:20px}
     }
 
+  
+    /* Soft controls: remove hard outlines and reduce visual weight */
+    button,
+    .reader-action,
+    .search-close,
+    .floating-top,
+    .primary-link,
+    .player-controls button{
+      border:0 !important;
+      outline-offset:3px;
+      box-shadow:none;
+      -webkit-appearance:none;
+      appearance:none;
+      transition:background-color .16s ease,color .16s ease,opacity .16s ease,transform .16s ease;
+    }
+    button:not(.player-controls button),
+    .reader-action,
+    .search-close,
+    .floating-top{
+      background:rgba(242,244,242,.72);
+      color:inherit;
+      border-radius:999px;
+    }
+    button:not(.player-controls button):hover,
+    .reader-action:hover,
+    .search-close:hover,
+    .floating-top:hover{
+      background:#eceedf;
+      box-shadow:none;
+    }
+    button:active,.reader-action:active,.search-close:active,.floating-top:active{
+      transform:scale(.98);
+    }
+    button:focus-visible,.reader-action:focus-visible,.search-close:focus-visible,
+    .floating-top:focus-visible,.primary-link:focus-visible{
+      outline:2px solid rgba(40,91,73,.42);
+      outline-offset:3px;
+    }
+    .search-close{width:34px;height:34px;background:#f3f4f3;color:#62666d}
+    .floating-top{background:rgba(245,246,245,.94)}
+    .primary-link{border:0 !important;border-bottom:0 !important;padding-inline:0}
+    .player-controls button{background:#383d39;border-radius:8px;color:#fff}
+    .player-controls button:hover{background:#4a514b}
+
   </style>
 </head>
 <body>
