@@ -497,7 +497,7 @@
     .reader-context,.reader-actions{display:flex;align-items:center;gap:10px;min-width:0}
     .reader-context{font-size:11px;color:var(--secondary);white-space:nowrap}
     .reader-context #reading-progress-label{overflow:hidden;text-overflow:ellipsis}
-    .reader-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#789987;box-shadow:0 0 0 4px rgba(120,153,135,.12)}
+
     .reader-divider{color:#c4c4ca}
     .reader-actions{gap:5px}
     .reader-action{
@@ -726,6 +726,58 @@
       nav a:after,#arquivo-multimedia .media-card{transition:none}
     }
 
+
+    /* Final polish: remove ornamental rules and let spacing define the interface */
+    :root{--separator:transparent}
+    .masthead{border-bottom:0;box-shadow:0 1px 0 rgba(25,30,35,.055)}
+    .author-mark{border:0;background:#f1f3f2}
+    nav a:after{height:1.5px}
+    .study-meta{border-top:1px solid #d9ddda}
+    .study-meta li{border-bottom:1px solid #eff0ef}
+    .brand-line{border-top:0;border-bottom:0;padding-block:18px}
+    .section{border-bottom:0}
+    .section-heading{margin-bottom:48px}
+    .concept-list,.theory-grid,.chapter-stack,.journal-list,.scope-list{border-top:1px solid #eceeec}
+    .concept-list li,.theory-unit,.chapter,.journal-list li,.scope-row{border-bottom:1px solid #eff0ef}
+    .concept-list li{padding-block:25px}
+    .theory-unit{padding-block:32px}
+    .chapter{padding-block:27px}
+    .chapter summary{padding:2px 0}
+    .chapter summary span{color:#858a86}
+    .journal-list details{padding-block:25px}
+    .scope-row{padding-block:18px}
+    .table-scroll{border-top:1px solid #e9ece9;border-bottom:1px solid #e9ece9}
+    .campaign-table th{border-bottom:1px solid #e9ece9}
+    .campaign-table td{border-bottom:1px solid #f0f1f0}
+    #arquivo-multimedia .media-card,
+    #arquivo-multimedia .media-card.media-video{
+      border:0;border-radius:8px;background:#f7f8f7;padding:20px;
+      box-shadow:none;transform:none
+    }
+    #arquivo-multimedia .media-card:hover{border:0;box-shadow:none;transform:translateY(-1px);background:#f3f5f3}
+    #arquivo-multimedia .media-card .media-meta{border-top:0;padding-top:5px}
+    .own-player{border:0;border-radius:6px;box-shadow:none}
+    .player-controls{background:#202321}
+    .player-controls button{background:#383d39}
+    .media-note{border:0;border-left:2px solid #b9c4bc;border-radius:0;background:#f7f8f7}
+    .pending-note{border:0;border-left:2px solid #b9c4bc;border-radius:0}
+    .definition-space{border-bottom:1px solid #e9ece9}
+    footer{border-top:1px solid #eff0ef}
+    .reader-bar{border:0;border-radius:0 0 8px 8px;box-shadow:0 5px 22px rgba(20,24,28,.045)}
+    .reader-action{border:0;background:transparent}
+    .reader-action:hover{background:#f1f3f1}
+    .search-shell,.search-dialog{border:0;box-shadow:0 24px 80px rgba(20,24,28,.16)}
+    .search-result{border:0;border-bottom:1px solid #eff0ef;border-radius:0}
+    .search-result:hover{background:#f6f7f6}
+    .floating-top{border:0;box-shadow:0 4px 18px rgba(0,0,0,.09)}
+    @media(max-width:620px){
+      .masthead{box-shadow:0 1px 0 rgba(25,30,35,.055)}
+      .institution{border:0}
+      nav{border-top:0}
+      .study-meta{margin-top:40px}
+      #arquivo-multimedia .media-card,#arquivo-multimedia .media-card.media-video{padding:15px}
+    }
+
 </style>
 </head>
 <body>
@@ -750,7 +802,7 @@
 
 
   <div class="reader-bar wrap" aria-label="Ferramentas de leitura">
-    <div class="reader-context"><span class="reader-dot"></span><span>Leitura académica</span><span class="reader-divider">/</span><span id="reading-progress-label">Início da leitura</span></div>
+    <div class="reader-context"><span>Leitura académica</span><span class="reader-divider">/</span><span id="reading-progress-label">Início da leitura</span></div>
     <div class="reader-actions">
       <button class="reader-action search-trigger" type="button" aria-haspopup="dialog" aria-controls="site-search"><span aria-hidden="true">⌕</span><span>Pesquisar</span><kbd>⌘ K</kbd></button>
       <span class="reader-separator" aria-hidden="true"></span>
