@@ -2047,7 +2047,14 @@
           <label>E-mail<input id="blog-login-email" type="email" autocomplete="username" required></label>
           <label>Palavra-passe<input id="blog-login-password" type="password" autocomplete="current-password" required></label>
           <button class="blog-primary" type="submit">Entrar na área editorial</button>
+          <button class="blog-secondary" type="button" id="blog-password-reset">Esqueci-me da palavra-passe</button>
           <p class="blog-feedback" id="blog-auth-feedback" role="status"></p>
+        </form>
+        <form id="blog-recovery-form" class="blog-form" hidden>
+          <p class="blog-muted">Defina uma nova palavra-passe para a sua conta editorial.</p>
+          <label>Nova palavra-passe<input id="blog-recovery-password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <label>Confirmar palavra-passe<input id="blog-recovery-confirm" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button class="blog-primary" type="submit">Guardar nova palavra-passe</button>
         </form>
       </div>
       <div id="blog-admin-view" class="blog-editor-body" hidden>
@@ -2127,6 +2134,7 @@
     const BLOG_URL = 'https://dbusupmalnmfvxazndnp.supabase.co';
     const BLOG_KEY = 'sb_publishable_uLdgy1G62Lk8cmeUUfISiA_f8cuTHSm';
     const ADMIN_BOOTSTRAP_URL = BLOG_URL + '/functions/v1/bootstrap-blog-admins';
+    const RECOVERY_REDIRECT_URL = 'https://avelinakussumala.vercel.app/?auth=recovery';
     const blogClient = createClient(BLOG_URL, BLOG_KEY);
     const allowedAdmins = ['avelinadossantoslina@gmail.com','claudioafonsohenriques8@gmail.com'];
     const $ = (id) => document.getElementById(id);
@@ -2186,6 +2194,45 @@
       $('blog-delete-post').hidden=false;showFeedback('blog-save-feedback','');
     }
     $('blog-new-post').addEventListener('click',resetPostForm);
+
+    $('blog-password-reset').addEventListener('click',async()=>{
+      const email=$('blog-login-email').value.trim().toLowerCase();
+      const feedback=$('blog-auth-feedback');
+      if(!email){feedback.textContent='Introduza primeiro o e-mail da conta editorial.';$('blog-login-email').focus();return;}
+      feedback.textContent='A preparar o envio…';
+      const {error}=await blogClient.auth.resetPasswordForEmail(email,{redirectTo:RECOVERY_REDIRECT_URL});
+      feedback.textContent=error?'Não foi possível enviar o pedido de recuperação. Tente novamente ou contacte o administrador.':'Se a conta existir, receberá um e-mail com um link para definir uma nova palavra-passe. Verifique também o spam.';
+    });
+
+    $('blog-recovery-form').addEventListener('submit',async e=>{
+      e.preventDefault();
+      const password=$('blog-recovery-password').value;
+      const confirm=$('blog-recovery-confirm').value;
+      const feedback=$('blog-auth-feedback');
+      if(password.length<8){feedback.textContent='A palavra-passe deve ter pelo menos 8 caracteres.';return;}
+      if(password!==confirm){feedback.textContent='As palavras-passe não coincidem.';return;}
+      const save=$('blog-recovery-form').querySelector('[type=submit]');
+      save.disabled=true;feedback.textContent='A actualizar a palavra-passe…';
+      const {error}=await blogClient.auth.updateUser({password});
+      save.disabled=false;
+      if(error){feedback.textContent='Não foi possível actualizar a palavra-passe. Solicite um novo link de recuperação.';return;}
+      await blogClient.auth.signOut();
+      $('blog-recovery-form').hidden=true;$('blog-login-form').hidden=false;
+      $('blog-recovery-password').value='';$('blog-recovery-confirm').value='';
+      window.history.replaceState({},document.title,window.location.pathname);
+      feedback.textContent='Palavra-passe actualizada. Já pode iniciar sessão com a nova palavra-passe.';
+    });
+
+    blogClient.auth.onAuthStateChange((event)=>{
+      const recoveryParams=new URLSearchParams(window.location.hash.replace(/^#/,''));
+      if(event==='PASSWORD_RECOVERY'||recoveryParams.get('type')==='recovery'||new URLSearchParams(window.location.search).get('auth')==='recovery'){
+        openEditor();
+        $('blog-login-form').hidden=true;
+        $('blog-recovery-form').hidden=false;
+        $('blog-auth-feedback').textContent='Link validado. Defina uma nova palavra-passe.';
+      }
+    });
+    if(new URLSearchParams(window.location.search).get('auth')==='recovery')openEditor();
 
     $('blog-login-form').addEventListener('submit',async e=>{
       e.preventDefault();const email=$('blog-login-email').value.trim().toLowerCase();const password=$('blog-login-password').value;
