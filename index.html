@@ -1049,78 +1049,59 @@
     }
 
 
-    /* Mobile navigation links — refined hierarchy; toggle retains its original appearance */
+    /* Mobile navigation: simple, clear and comfortable touch targets */
     @media(max-width:820px){
-      .masthead nav{
+      .masthead nav#primary-navigation{
         width:min(344px,calc(100vw - 32px));
-        padding:10px!important;
-        gap:3px!important;
-        border:1px solid rgba(56,78,63,.2)!important;
-        border-radius:18px!important;
-        background:linear-gradient(150deg,rgba(255,255,255,.985) 0%,rgba(248,250,248,.975) 52%,rgba(239,245,240,.97) 100%)!important;
-        box-shadow:0 22px 54px rgba(18,31,22,.18),0 3px 10px rgba(18,31,22,.06),inset 0 1px 0 rgba(255,255,255,.96)!important;
+        padding:8px!important;
+        gap:2px!important;
+        border:1px solid rgba(35,48,39,.10)!important;
+        border-radius:14px!important;
+        background:#fff!important;
+        box-shadow:0 12px 30px rgba(20,28,22,.12)!important;
       }
-      .masthead nav a,
-      .masthead nav a:hover,
-      .masthead nav a[aria-current="location"]{
-        position:relative;
+      .masthead nav#primary-navigation a,
+      .masthead nav#primary-navigation a:hover,
+      .masthead nav#primary-navigation a[aria-current="location"]{
         display:flex;
         align-items:center;
-        min-height:49px;
-        padding:10px 13px 10px 40px!important;
-        border:1px solid transparent!important;
-        border-radius:11px!important;
-        color:#515b54!important;
+        min-height:50px;
+        padding:13px 15px!important;
+        border:0!important;
+        border-radius:9px!important;
+        color:#343b36!important;
         background:transparent!important;
-        font-size:13px;
-        font-weight:540;
-        letter-spacing:-.012em;
+        font-size:14px;
+        font-weight:500;
+        letter-spacing:0;
         line-height:1.35;
         box-shadow:none!important;
-        transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
-        -webkit-tap-highlight-color:transparent;
+        transform:none;
+        transition:background-color .15s ease,color .15s ease;
+        -webkit-tap-highlight-color:rgba(45,85,62,.08);
       }
-      .masthead nav a::before{
-        counter-increment:mobile-nav-item;
-        content:"0" counter(mobile-nav-item);
-        position:absolute;
-        left:13px;top:50%;
-        transform:translateY(-50%);
-        color:#9aa39c;
-        font-size:9px;
-        font-weight:650;
-        letter-spacing:.04em;
-        font-variant-numeric:tabular-nums;
+      .masthead nav#primary-navigation a::before{content:none!important;display:none!important}
+      .masthead nav#primary-navigation a::after{display:none!important;content:none!important}
+      .masthead nav#primary-navigation a:hover{
+        color:#263b2d!important;
+        background:#f3f6f3!important;
       }
-      .masthead nav{counter-reset:mobile-nav-item}
-      .masthead nav a::after{
-        content:"";
-        position:absolute;
-        left:0;top:10px;bottom:10px;
-        width:2px;height:auto!important;
-        border-radius:2px;
-        background:#397052!important;
-        opacity:0;
-        transform:none!important;
-        transition:opacity .18s ease;
+      .masthead nav#primary-navigation a:active{
+        background:#eaf0eb!important;
       }
-      .masthead nav a:hover{
-        color:#25372b!important;
-        background:rgba(49,94,74,.045)!important;
+      .masthead nav#primary-navigation a[aria-current="location"]{
+        color:#285b40!important;
+        background:#eef3ef!important;
+        font-weight:600;
       }
-      .masthead nav a:active{transform:scale(.99)}
-      .masthead nav a[aria-current="location"]{
-        color:#244a35!important;
-        font-weight:650;
-        border-color:rgba(49,94,74,.09)!important;
-        background:linear-gradient(100deg,rgba(49,94,74,.105),rgba(49,94,74,.035))!important;
+      .masthead nav#primary-navigation a+a{border-top:0!important}
+      .masthead nav#primary-navigation a:focus-visible{
+        outline:2px solid rgba(49,94,74,.55)!important;
+        outline-offset:-2px;
       }
-      .masthead nav a[aria-current="location"]::after{opacity:1}
-      .masthead nav a[aria-current="location"]::before{color:#47765b}
-      .masthead nav a+a{border-top:1px solid transparent!important}
     }
     @media(prefers-reduced-motion:reduce){
-      .masthead .nav-toggle,.masthead .nav-toggle span,.masthead nav a,.masthead nav a::after{transition:none!important}
+      .masthead nav#primary-navigation a{transition:none!important}
     }
   </style>
 </head>
