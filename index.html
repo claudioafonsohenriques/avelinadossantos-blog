@@ -1239,7 +1239,7 @@
     .immersive-reader__brand strong{font-size:13px;font-weight:650}
     .immersive-reader__brand small{margin-top:2px;color:#858b86;font-size:10px}
     .immersive-reader__tools{display:flex;align-items:center;gap:8px}
-    .immersive-reader__tools button,.ir-stop{height:36px;min-width:36px;padding:0 10px;border:0;border-radius:9px;background:#f0f2ef;color:#4b554e;font:600 12px inherit;cursor:pointer}
+    .immersive-reader__tools button,.ir-stop{height:36px;min-width:36px;padding:0 10px;border:0;border-radius:9px;background:#f0f2ef;color:#4b554e;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
     .immersive-reader__tools button:hover,.ir-stop:hover{background:#e7ebe7}
     .immersive-reader__tools .ir-close{margin-left:10px;background:transparent;color:#606760}
     .ir-close span{margin-left:8px;font-size:18px;vertical-align:-1px}
@@ -1293,9 +1293,14 @@
       clone.querySelectorAll('script,style,button,input,textarea,select,form,iframe,video,audio,.own-player,.media-player,.player-screen,.reader-bar').forEach(function(n){n.remove();});
       clone.querySelectorAll('[hidden]').forEach(function(n){n.remove();});
       target.appendChild(clone);
-      blocks=Array.prototype.slice.call(target.querySelectorAll('h1,h2,h3,h4,p,li,blockquote,figcaption,td,th')).filter(function(el){
-        return el.textContent.trim().length>24&&!el.closest('table table')&&!el.closest('[aria-hidden="true"]');
+      var candidates=Array.prototype.slice.call(target.querySelectorAll('h1,h2,h3,h4,p,li,blockquote,figcaption,td,th'));
+      var leafBlocks=candidates.filter(function(el){
+        if(el.textContent.trim().length<=24||el.closest('[aria-hidden="true"]'))return false;
+        // Prefer the innermost readable paragraph/cell so nested markup is not spoken twice.
+        if(el.matches('li,blockquote,td,th')&&el.querySelector('p,li,blockquote,td,th'))return false;
+        return true;
       });
+      blocks=leafBlocks;
       blocks.forEach(function(el){el.dataset.irIndex=String(blocks.indexOf(el));});
       index=0;updateProgress();
     }
