@@ -2165,5 +2165,54 @@
     }
   </style>
 
+
+<style>
+  /* Search field — clean, responsive and without the focus rectangle. */
+  .inline-search{min-width:0}
+  .inline-search .search-field{
+    min-width:0;height:40px;padding:0 12px;gap:9px;
+    border:1px solid transparent!important;border-radius:12px;
+    background:#f5f6f6!important;box-shadow:none!important;
+    transition:background-color .18s ease,border-color .18s ease;
+  }
+  .inline-search .search-field:hover{background:#f0f2f1!important}
+  .inline-search .search-field:focus-within{
+    border-color:transparent!important;outline:0!important;
+    box-shadow:none!important;background:#f0f2f1!important;
+  }
+  .inline-search .search-field>span{color:#737a76;font-size:19px;line-height:1}
+  .inline-search .search-field input,
+  .inline-search .search-field input:focus,
+  .inline-search .search-field input:focus-visible{
+    min-width:0;width:100%;padding:0;border:0!important;outline:0!important;
+    box-shadow:none!important;background:transparent!important;
+    color:#202522;font:inherit;font-size:13px;
+    -webkit-appearance:none;appearance:none;
+  }
+  .inline-search .search-field input::placeholder{color:#8b918d;opacity:1}
+  .inline-search .search-field input::-webkit-search-cancel-button{-webkit-appearance:none}
+  .inline-search .search-field kbd{
+    border:0;border-radius:6px;background:rgba(255,255,255,.72);
+    color:#858b87;padding:3px 6px;font-size:10px;white-space:nowrap;
+  }
+  .inline-search .search-results{
+    margin-top:6px;padding:5px 8px;border:1px solid rgba(30,40,34,.07);
+    border-radius:12px;background:rgba(255,255,255,.98);
+    box-shadow:0 12px 32px rgba(24,32,27,.10);
+  }
+  @media(max-width:600px){
+    .inline-search .search-field{height:38px;padding-inline:10px;border-radius:10px}
+    .inline-search .search-field input{font-size:13px}
+    .inline-search .search-results{width:min(480px,calc(100vw - 32px));max-height:44vh}
+  }
+  @media(max-width:360px){
+    .inline-search .search-field{height:36px;padding-inline:8px;gap:7px}
+    .inline-search .search-field input{font-size:12px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .inline-search .search-field{transition:none}
+  }
+</style>
+
 </body>
 </html>
