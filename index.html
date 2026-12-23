@@ -1206,6 +1206,135 @@
     </div>
   </div>
 
+  <section class="immersive-reader" id="immersive-reader" aria-label="Modo de leitura" aria-hidden="true">
+    <header class="immersive-reader__top">
+      <div class="immersive-reader__brand"><span class="immersive-reader__mark">A</span><span><strong>Modo de leitura</strong><small>Leitura concentrada</small></span></div>
+      <div class="immersive-reader__tools">
+        <button type="button" class="ir-text-size" data-ir-size="-1" aria-label="Diminuir texto">A−</button>
+        <button type="button" class="ir-text-size" data-ir-size="1" aria-label="Aumentar texto">A+</button>
+        <button type="button" class="ir-close" aria-label="Fechar modo de leitura">Fechar <span aria-hidden="true">×</span></button>
+      </div>
+    </header>
+    <div class="immersive-reader__body">
+      <div class="immersive-reader__eyebrow">DOCUMENTO ACADÉMICO · AVELINA DOS SANTOS</div>
+      <article class="immersive-reader__content" id="immersive-reader-content"></article>
+    </div>
+    <footer class="immersive-reader__audio">
+      <div class="ir-audio-main">
+        <button type="button" class="ir-play" aria-label="Reproduzir leitura" title="Reproduzir"><span class="ir-play-icon">▶</span></button>
+        <div class="ir-audio-meta"><strong id="ir-audio-status">Ouvir este documento</strong><span id="ir-audio-detail">Leitura em voz alta · Português</span></div>
+        <button type="button" class="ir-stop" aria-label="Parar áudio" title="Parar">■</button>
+      </div>
+      <div class="ir-progress"><span id="ir-progress-fill"></span></div>
+    </footer>
+  </section>
+  <style>
+    .immersive-reader{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;background:#fbfbfa;color:#252825;overflow:hidden}
+    .immersive-reader.is-open{display:flex}
+    body.immersive-reader-open{overflow:hidden}
+    .immersive-reader__top{height:70px;flex:0 0 70px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,64px);border-bottom:1px solid #e9ebe8;background:rgba(255,255,255,.92)}
+    .immersive-reader__brand{display:flex;align-items:center;gap:11px}
+    .immersive-reader__mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#edf1ed;color:#315b45;font-weight:700}
+    .immersive-reader__brand strong,.immersive-reader__brand small{display:block}
+    .immersive-reader__brand strong{font-size:13px;font-weight:650}
+    .immersive-reader__brand small{margin-top:2px;color:#858b86;font-size:10px}
+    .immersive-reader__tools{display:flex;align-items:center;gap:8px}
+    .immersive-reader__tools button,.ir-stop{height:36px;min-width:36px;padding:0 10px;border:0;border-radius:9px;background:#f0f2ef;color:#4b554e;font:600 12px inherit;cursor:pointer}
+    .immersive-reader__tools button:hover,.ir-stop:hover{background:#e7ebe7}
+    .immersive-reader__tools .ir-close{margin-left:10px;background:transparent;color:#606760}
+    .ir-close span{margin-left:8px;font-size:18px;vertical-align:-1px}
+    .immersive-reader__body{flex:1;overflow:auto;overscroll-behavior:contain;padding:clamp(34px,6vh,70px) 22px 100px;scroll-behavior:smooth}
+    .immersive-reader__eyebrow{max-width:760px;margin:0 auto 24px;color:#8a908b;font-size:10px;font-weight:650;letter-spacing:.12em}
+    .immersive-reader__content{max-width:760px;margin:0 auto;font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.85;letter-spacing:0}
+    .immersive-reader__content h1,.immersive-reader__content h2,.immersive-reader__content h3,.immersive-reader__content h4{font-family:Arial,sans-serif;line-height:1.28;letter-spacing:-.035em;color:#222722}
+    .immersive-reader__content h1{font-size:2.05em;margin:0 0 22px}
+    .immersive-reader__content h2{font-size:1.55em;margin:2.2em 0 .7em}
+    .immersive-reader__content h3{font-size:1.22em;margin:1.8em 0 .55em}
+    .immersive-reader__content p{margin:0 0 1.15em}
+    .immersive-reader__content li{margin:.35em 0}
+    .immersive-reader__content img,.immersive-reader__content video,.immersive-reader__content iframe,.immersive-reader__content button,.immersive-reader__content form,.immersive-reader__content nav{display:none!important}
+    .immersive-reader__content table{display:block;max-width:100%;overflow-x:auto;font: .72em/1.55 Arial,sans-serif;border-collapse:collapse}
+    .immersive-reader__content th,.immersive-reader__content td{padding:8px;border:1px solid #e2e5e1}
+    .immersive-reader__content a{color:#315b45;text-decoration:underline;text-underline-offset:3px}
+    .immersive-reader__content .ir-current{background:#edf3ed;box-shadow:0 0 0 5px #edf3ed;border-radius:3px}
+    .immersive-reader__audio{flex:0 0 auto;padding:12px clamp(18px,5vw,64px) 14px;border-top:1px solid #e8eae7;background:rgba(255,255,255,.96)}
+    .ir-audio-main{max-width:760px;margin:auto;display:flex;align-items:center;gap:13px}
+    .ir-play{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:#315b45;color:#fff;cursor:pointer;font-size:14px}
+    .ir-audio-meta{flex:1;min-width:0}
+    .ir-audio-meta strong,.ir-audio-meta span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .ir-audio-meta strong{font:600 12px Arial,sans-serif;color:#303832}
+    .ir-audio-meta span{margin-top:4px;font:11px Arial,sans-serif;color:#818982}
+    .ir-stop{background:transparent;color:#6e776f}
+    .ir-progress{max-width:760px;height:3px;margin:10px auto 0;border-radius:5px;background:#e9ece8;overflow:hidden}
+    .ir-progress span{display:block;width:0;height:100%;background:#52765e;transition:width .25s linear}
+    @media(max-width:600px){
+      .immersive-reader__top{height:60px;flex-basis:60px;padding-inline:14px}
+      .immersive-reader__tools{gap:4px}.immersive-reader__tools button{height:33px;min-width:32px;padding-inline:8px}
+      .immersive-reader__tools .ir-close{margin-left:2px;font-size:11px}
+      .immersive-reader__body{padding:30px 20px 90px}
+      .immersive-reader__content{font-size:17px;line-height:1.78}
+      .immersive-reader__eyebrow{font-size:9px;margin-bottom:18px}
+      .immersive-reader__audio{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+    }
+    @media(prefers-reduced-motion:reduce){.immersive-reader__body{scroll-behavior:auto}.ir-progress span{transition:none}}
+  </style>
+  <script>
+  (function(){
+    var shell=document.getElementById('immersive-reader');
+    var source=document.querySelector('main#conteudo');
+    var target=document.getElementById('immersive-reader-content');
+    if(!shell||!source||!target)return;
+    var play=shell.querySelector('.ir-play'),status=document.getElementById('ir-audio-status'),detail=document.getElementById('ir-audio-detail'),fill=document.getElementById('ir-progress-fill');
+    var blocks=[],index=0,playing=false,rate=1,size=19,utterance=null;
+    var synth=window.speechSynthesis||null;
+    function collect(){
+      target.replaceChildren();
+      var clone=source.cloneNode(true);
+      clone.querySelectorAll('script,style,button,input,textarea,select,form,iframe,video,audio,.own-player,.media-player,.player-screen,.reader-bar').forEach(function(n){n.remove();});
+      clone.querySelectorAll('[hidden]').forEach(function(n){n.remove();});
+      target.appendChild(clone);
+      blocks=Array.prototype.slice.call(target.querySelectorAll('h1,h2,h3,h4,p,li,blockquote,figcaption,td,th')).filter(function(el){
+        return el.textContent.trim().length>24&&!el.closest('table table')&&!el.closest('[aria-hidden="true"]');
+      });
+      blocks.forEach(function(el){el.dataset.irIndex=String(blocks.indexOf(el));});
+      index=0;updateProgress();
+    }
+    function setStatus(main,sub){status.textContent=main;detail.textContent=sub;}
+    function updateProgress(){fill.style.width=(blocks.length?Math.min(100,index/blocks.length*100):0)+'%';}
+    function setPlayIcon(isPlaying){play.innerHTML=isPlaying?'Ⅱ':'<span class="ir-play-icon">▶</span>';play.setAttribute('aria-label',isPlaying?'Pausar leitura':'Reproduzir leitura');}
+    function speakCurrent(){
+      if(!synth||!blocks.length){setStatus('Áudio não suportado neste navegador','Experimente Chrome, Edge ou Safari actualizado');return;}
+      if(index>=blocks.length){index=0;}
+      var el=blocks[index],text=el.textContent.trim();
+      if(!text){index++;speakCurrent();return;}
+      blocks.forEach(function(b){b.classList.remove('ir-current');});
+      el.classList.add('ir-current');el.scrollIntoView({behavior:'smooth',block:'center'});
+      utterance=new SpeechSynthesisUtterance(text);
+      utterance.lang='pt-AO';utterance.rate=rate;
+      var voices=synth.getVoices(),voice=voices.find(function(v){return /^pt-AO$/i.test(v.lang);})||voices.find(function(v){return /^pt-PT/i.test(v.lang);})||voices.find(function(v){return /^pt/i.test(v.lang);});
+      if(voice)utterance.voice=voice;
+      utterance.onstart=function(){playing=true;setPlayIcon(true);setStatus('A reproduzir leitura', 'Parágrafo '+(index+1)+' de '+blocks.length);updateProgress();};
+      utterance.onend=function(){if(!playing)return;index++;updateProgress();if(index<blocks.length)speakCurrent();else{playing=false;setPlayIcon(false);setStatus('Leitura concluída','Pode reproduzir novamente desde o início');index=0;updateProgress();}};
+      utterance.onerror=function(){playing=false;setPlayIcon(false);setStatus('Não foi possível reproduzir o áudio','Verifique as definições de voz do dispositivo');};
+      synth.speak(utterance);
+    }
+    function pause(){if(synth&&synth.speaking)synth.pause();playing=false;setPlayIcon(false);setStatus('Leitura em pausa','Prima reproduzir para continuar');}
+    function stop(){if(synth)synth.cancel();playing=false;index=0;setPlayIcon(false);blocks.forEach(function(b){b.classList.remove('ir-current');});setStatus('Ouvir este documento','Leitura em voz alta · Português');updateProgress();}
+    function close(){stop();shell.classList.remove('is-open');shell.setAttribute('aria-hidden','true');document.body.classList.remove('immersive-reader-open');var b=document.querySelector('.focus-toggle');if(b){b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Activar modo leitura');}}
+    window.openImmersiveReader=function(){collect();shell.classList.add('is-open');shell.setAttribute('aria-hidden','false');document.body.classList.add('immersive-reader-open');setStatus('Ouvir este documento','Leitura em voz alta · Português');var b=document.querySelector('.focus-toggle');if(b)b.setAttribute('aria-pressed','true');shell.querySelector('.ir-close').focus();};
+    play.addEventListener('click',function(){
+      if(!synth){setStatus('Áudio não suportado neste navegador','Experimente Chrome, Edge ou Safari actualizado');return;}
+      if(synth.speaking&&!synth.paused){pause();return;}
+      if(synth.paused){synth.resume();playing=true;setPlayIcon(true);setStatus('A reproduzir leitura','A continuar de onde ficou');return;}
+      speakCurrent();
+    });
+    shell.querySelector('.ir-stop').addEventListener('click',stop);
+    shell.querySelector('.ir-close').addEventListener('click',close);
+    shell.querySelectorAll('[data-ir-size]').forEach(function(btn){btn.addEventListener('click',function(){size=Math.max(15,Math.min(26,size+Number(btn.dataset.irSize)*2));target.style.fontSize=size+'px';});});
+    document.addEventListener('keydown',function(e){if(!shell.classList.contains('is-open'))return;if(e.key==='Escape'){e.preventDefault();close();}if(e.key===' '&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();play.click();}});
+  })();
+  </script>
+
   <main id="conteudo">
     <section class="wrap intro" id="inicio">
       <div>
@@ -2059,10 +2188,7 @@
 
     if(focusButton){
       focusButton.addEventListener('click',function(){
-        var active=!document.body.classList.contains('reading-focus');
-        document.body.classList.toggle('reading-focus',active);
-        focusButton.setAttribute('aria-pressed',String(active));
-        focusButton.setAttribute('aria-label',active?'Desactivar modo leitura':'Activar modo leitura');
+        if(window.openImmersiveReader) window.openImmersiveReader();
       });
     }
     function updateReadingProgress(){
