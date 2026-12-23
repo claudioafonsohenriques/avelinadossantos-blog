@@ -2082,42 +2082,86 @@
   })();
   </script>
 
-  <style>
-    /* Pesquisa integrada: campo sempre visível e resultados ancorados no próprio input. */
-    .reader-bar{overflow:visible;z-index:60}
-    .reader-actions{flex:1;justify-content:flex-end;min-width:0}
-    .inline-search{position:relative;width:min(340px,38vw);min-width:190px}
-    .inline-search .search-field{height:36px;margin:0;padding:0 10px;border:1px solid #e2e4e7;border-radius:10px;background:rgba(255,255,255,.86);box-shadow:none}
-    .inline-search .search-field:focus-within{border-color:#aab9ae;box-shadow:0 0 0 3px rgba(120,153,135,.10)}
-    .inline-search .search-field>span{font-size:18px}
-    .inline-search .search-field input{font-size:12px}
+<style>
+    /* Responsive reading toolbar — fluid layout from desktop to compact phones. */
+    .reader-bar{
+      width:min(var(--content),calc(100% - 64px));
+      min-width:0;overflow:visible;z-index:60;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:clamp(8px,1.5vw,18px);
+    }
+    .reader-context{flex:0 1 auto;min-width:0;max-width:42%}
+    .reader-context #reading-progress-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .reader-actions{display:flex;align-items:center;justify-content:flex-end;flex:1 1 auto;gap:clamp(3px,.6vw,8px);min-width:0}
+    .inline-search{position:relative;flex:1 1 340px;width:auto;min-width:150px;max-width:440px}
+    .inline-search .search-field{
+      display:flex;width:100%;height:38px;min-width:0;margin:0;padding:0 10px;
+      gap:8px;border:1px solid #e2e4e7;border-radius:10px;
+      background:rgba(255,255,255,.9);box-shadow:none;
+    }
+    .inline-search .search-field>span{flex:0 0 auto;font-size:18px}
+    .inline-search .search-field input{flex:1 1 auto;width:100%;min-width:0;font-size:12px}
     .inline-search .search-field kbd{flex:0 0 auto}
-    .inline-search .search-results{position:absolute;top:calc(100% + 9px);left:0;right:0;z-index:100;max-height:min(54vh,420px);overflow:auto;margin:0;padding:5px 10px;border:1px solid #e6e7e9;border-radius:13px;background:rgba(255,255,255,.98);box-shadow:0 14px 38px rgba(25,30,28,.13);backdrop-filter:blur(16px)}
+    .inline-search .search-results{
+      position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:100;
+      max-height:min(54vh,420px);overflow-y:auto;overscroll-behavior:contain;
+      margin:0;padding:5px 10px;border:1px solid #e6e7e9;border-radius:13px;
+      background:rgba(255,255,255,.985);box-shadow:0 14px 38px rgba(25,30,28,.13);
+      -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    }
     .inline-search .search-results[hidden]{display:none}
-    .inline-search .search-result{padding:11px 8px;border-top:1px solid #eff0f1}
-    .inline-search .search-result:first-of-type{border-top:0}
-    .inline-search .search-result strong{font-size:12px}
-    .inline-search .search-result span{font-size:10px}
+    .inline-search .search-result{width:100%;padding:11px 8px;border-top:1px solid #eff0f1}
+    .inline-search .search-result strong{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+    .inline-search .search-result span{font-size:10px;line-height:1.5;overflow-wrap:anywhere}
     .inline-search .search-empty{padding:12px 8px;margin:0}
     .inline-search .search-result-count{padding:8px;color:#777;font-size:10px}
+    .reader-actions>.reader-action{flex:0 0 auto}
+    .reader-action{min-width:34px;padding-inline:8px}
     .search-dialog{display:none!important}
-    @media(max-width:820px){
-      .reader-bar{gap:10px}
+    @media(max-width:900px){
+      .reader-bar{width:calc(100% - 40px);gap:10px}
+      .reader-context{max-width:34%;font-size:10px}
       .reader-actions{gap:4px}
-      .inline-search{width:min(300px,36vw);min-width:170px}
+      .inline-search{flex-basis:220px;min-width:135px}
       .inline-search .search-field kbd{display:none}
+      .reader-action.focus-toggle>span:last-child{display:none}
     }
-    @media(max-width:560px){
-      .reader-bar{align-items:center;flex-wrap:wrap;padding:8px;gap:7px}
-      .reader-context{max-width:100%;width:100%;font-size:9px}
-      .reader-actions{width:100%;justify-content:space-between;gap:5px}
-      .inline-search{flex:1;width:auto;min-width:0}
-      .inline-search .search-field{height:34px;padding-inline:8px}
+    @media(max-width:600px){
+      .reader-bar{
+        width:calc(100% - 32px);display:grid;grid-template-columns:minmax(0,1fr);
+        align-items:stretch;gap:7px;padding:9px 10px;
+      }
+      .reader-context{width:100%;max-width:100%;min-width:0;gap:7px;font-size:10px}
+      .reader-actions{
+        width:100%;min-width:0;display:grid;
+        grid-template-columns:minmax(0,1fr) 34px 34px 38px;
+        align-items:center;gap:5px;
+      }
+      .inline-search{width:100%;max-width:none;min-width:0;flex:none}
+      .inline-search .search-field{height:36px;padding-inline:9px;gap:7px}
+      .inline-search .search-field input{font-size:12px}
+      .reader-actions>.reader-separator{display:none}
+      .reader-action{width:100%;height:34px;min-width:0;padding:0 4px;font-size:11px}
+      .reader-action.focus-toggle{width:38px}
+      .reader-action.focus-toggle>span:last-child{display:none}
+      .inline-search .search-results{
+        position:absolute;left:0;right:auto;width:min(480px,calc(100vw - 32px));
+        max-height:min(48vh,360px);top:calc(100% + 7px);
+      }
+      html{scroll-padding-top:150px}
+    }
+    @media(max-width:360px){
+      .reader-bar{width:calc(100% - 24px);padding:8px;gap:6px}
+      .reader-actions{grid-template-columns:minmax(0,1fr) 31px 31px 34px;gap:4px}
+      .reader-action{height:32px;min-width:0}
+      .reader-action.focus-toggle{width:34px}
+      .inline-search .search-field{height:34px;padding-inline:7px}
       .inline-search .search-field input{font-size:11px}
-      .reader-action{flex:0 0 auto}
-      .reader-action.focus-toggle>span:last-child{display:inline}
-      .inline-search .search-results{max-height:48vh}
-      html{scroll-padding-top:164px}
+      .inline-search .search-field input::placeholder{font-size:10px}
+      .inline-search .search-results{width:calc(100vw - 24px)}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .inline-search .search-field,.inline-search .search-result{transition:none!important}
     }
   </style>
 
