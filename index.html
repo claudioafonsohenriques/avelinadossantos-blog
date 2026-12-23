@@ -1195,22 +1195,16 @@
   <div class="reader-bar wrap" aria-label="Ferramentas de leitura">
     <div class="reader-context"><span>Leitura académica</span><span class="reader-divider">/</span><span id="reading-progress-label">Início da leitura</span></div>
     <div class="reader-actions">
-      <button class="reader-action search-trigger" type="button" aria-haspopup="dialog" aria-controls="site-search"><span aria-hidden="true">⌕</span><span>Pesquisar</span><kbd>⌘ K</kbd></button>
+      <div class="inline-search" role="search">
+        <label class="search-field" for="site-search-input"><span aria-hidden="true">⌕</span><input id="site-search-input" type="search" placeholder="Pesquisar no documento…" autocomplete="off" aria-label="Pesquisar no documento" aria-controls="site-search-results" aria-expanded="false"><kbd>⌘ K</kbd></label>
+        <div class="search-results" id="site-search-results" aria-live="polite" hidden><p class="search-empty">Comece a escrever para pesquisar no documento.</p></div>
+      </div>
       <span class="reader-separator" aria-hidden="true"></span>
       <button class="reader-action font-down" type="button" aria-label="Diminuir tamanho do texto">A−</button>
       <button class="reader-action font-up" type="button" aria-label="Aumentar tamanho do texto">A+</button>
       <button class="reader-action focus-toggle" type="button" aria-pressed="false"><span aria-hidden="true">◫</span><span>Modo leitura</span></button>
     </div>
   </div>
-  <dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
-    <div class="search-shell">
-      <div class="search-head"><div><p class="search-eyebrow">PESQUISA NO DOCUMENTO</p><h2 id="search-title">O que pretende encontrar?</h2></div><button class="search-close" type="button" aria-label="Fechar pesquisa">×</button></div>
-      <label class="search-field"><span aria-hidden="true">⌕</span><input id="site-search-input" type="search" placeholder="Pesquisar conceitos, capítulos, campanhas…" autocomplete="off"><kbd>ESC</kbd></label>
-      <p class="search-hint">Pesquise palavras ou expressões presentes nesta página.</p>
-      <div class="search-results" id="site-search-results" aria-live="polite"><p class="search-empty">Comece a escrever para pesquisar no documento.</p></div>
-      <div class="search-foot"><span>Pesquisa local · O conteúdo não é enviado para terceiros</span><span>ENTER para abrir resultado</span></div>
-    </div>
-  </dialog>
 
   <main id="conteudo">
     <section class="wrap intro" id="inicio">
@@ -1960,27 +1954,22 @@
   (function(){
     'use strict';
     var input=document.getElementById('site-search-input');
-    var dialog=document.getElementById('site-search');
     var results=document.getElementById('site-search-results');
-    var openButton=document.querySelector('.search-trigger');
-    var closeButton=document.querySelector('.search-close');
     var fontDown=document.querySelector('.font-down');
     var fontUp=document.querySelector('.font-up');
     var focusButton=document.querySelector('.focus-toggle');
     var progressLabel=document.getElementById('reading-progress-label');
-    var scale=1;
-    var lastHit=null;
-    if(!input||!dialog||!results||!openButton) return;
+    var searchWrap=document.querySelector('.inline-search');
+    var scale=1,lastHit=null;
+    if(!input||!results||!searchWrap) return;
 
-    function openSearch(){
-      if(typeof dialog.showModal==='function'&&!dialog.open) dialog.showModal();
-      else dialog.setAttribute('open','');
-      window.setTimeout(function(){input.focus();input.select();},30);
+    function showResults(){
+      results.hidden=false;
+      input.setAttribute('aria-expanded','true');
     }
-    function closeSearch(){
-      if(typeof dialog.close==='function'&&dialog.open) dialog.close();
-      else dialog.removeAttribute('open');
-      openButton.focus();
+    function hideResults(){
+      results.hidden=true;
+      input.setAttribute('aria-expanded','false');
     }
     function cleanHit(){
       if(lastHit){lastHit.classList.remove('search-hit');lastHit=null;}
@@ -1988,101 +1977,85 @@
     function getSearchBlocks(){
       return Array.prototype.slice.call(document.querySelectorAll(
         'main h1,main h2,main h3,main h4,main p,main li,main td,main th,main summary,main blockquote,main figcaption'
-      )).filter(function(el){
-        return el.textContent.trim().length>0&&!el.closest('[hidden]');
-      });
+      )).filter(function(el){return el.textContent.trim().length>0&&!el.closest('[hidden]');});
     }
     function excerpt(text,term){
-      var lower=text.toLocaleLowerCase();
-      var at=lower.indexOf(term.toLocaleLowerCase());
-      if(at<0) return text.slice(0,170);
+      var lower=text.toLocaleLowerCase(),at=lower.indexOf(term.toLocaleLowerCase());
+      if(at<0)return text.slice(0,170);
       var from=Math.max(0,at-65),to=Math.min(text.length,at+term.length+105);
-      return (from?'…':'')+text.slice(from,to).trim()+(to<text.length?'…':'');
+      return(from?'…':'')+text.slice(from,to).trim()+(to<text.length?'…':'');
     }
     function renderResults(){
       var term=input.value.trim();
-      cleanHit();
-      results.replaceChildren();
+      cleanHit();results.replaceChildren();
       if(!term){
-        var empty=document.createElement('p');
-        empty.className='search-empty';
-        empty.textContent='Comece a escrever para pesquisar no documento.';
-        results.appendChild(empty);
+        hideResults();
         return;
       }
+      showResults();
       if(term.length<2){
-        var short=document.createElement('p');
-        short.className='search-empty';
-        short.textContent='Introduza pelo menos duas letras.';
-        results.appendChild(short);
-        return;
+        var short=document.createElement('p');short.className='search-empty';
+        short.textContent='Introduza pelo menos duas letras.';results.appendChild(short);return;
       }
       var matches=getSearchBlocks().filter(function(el){
         return el.textContent.toLocaleLowerCase().includes(term.toLocaleLowerCase());
       }).slice(0,40);
       if(!matches.length){
-        var none=document.createElement('p');
-        none.className='search-empty';
+        var none=document.createElement('p');none.className='search-empty';
         none.textContent='Não foram encontrados resultados para “'+term+'”.';
-        results.appendChild(none);
-        return;
+        results.appendChild(none);return;
       }
-      var count=document.createElement('p');
-      count.className='search-result-count';
+      var count=document.createElement('p');count.className='search-result-count';
       count.textContent=matches.length===40?'40 resultados apresentados (pode haver mais).':matches.length+' resultado'+(matches.length===1?'':'s')+' encontrado'+(matches.length===1?'':'s')+'.';
       results.appendChild(count);
-      matches.forEach(function(el,index){
-        var button=document.createElement('button');
-        button.type='button';
-        button.className='search-result';
+      matches.forEach(function(el){
+        var button=document.createElement('button');button.type='button';button.className='search-result';
         var heading=el.matches('h1,h2,h3,h4,summary')?el.textContent.trim():'';
-        var parentHeading=el.closest('section')&&el.closest('section').querySelector('h1,h2,h3,h4');
-        var title=heading|| (parentHeading?parentHeading.textContent.trim():'Trecho do documento');
-        var strong=document.createElement('strong');
-        strong.textContent=title;
-        var detail=document.createElement('span');
-        detail.textContent=excerpt(el.textContent.trim(),term);
-        button.appendChild(strong);
-        button.appendChild(detail);
+        var section=el.closest('section');
+        var parentHeading=section&&section.querySelector('h1,h2,h3,h4');
+        var title=heading||(parentHeading?parentHeading.textContent.trim():'Trecho do documento');
+        var strong=document.createElement('strong');strong.textContent=title;
+        var detail=document.createElement('span');detail.textContent=excerpt(el.textContent.trim(),term);
+        button.appendChild(strong);button.appendChild(detail);
         button.addEventListener('click',function(){
-          cleanHit();
-          if(dialog.open&&typeof dialog.close==='function') dialog.close();
-          else dialog.removeAttribute('open');
+          hideResults();cleanHit();
           el.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
-          lastHit=el;
-          el.classList.add('search-hit');
-          window.setTimeout(function(){if(lastHit===el) cleanHit();},2600);
+          lastHit=el;el.classList.add('search-hit');
+          window.setTimeout(function(){if(lastHit===el)cleanHit();},2600);
         });
         results.appendChild(button);
       });
     }
-    openButton.addEventListener('click',openSearch);
-    if(closeButton) closeButton.addEventListener('click',closeSearch);
     input.addEventListener('input',renderResults);
-    dialog.addEventListener('click',function(event){
-      if(event.target===dialog) closeSearch();
+    input.addEventListener('focus',function(){if(input.value.trim())renderResults();});
+    input.addEventListener('keydown',function(event){
+      if(event.key==='Escape'){hideResults();input.blur();}
+      if(event.key==='Enter'){
+        var first=results.querySelector('.search-result');
+        if(first){event.preventDefault();first.click();}
+      }
+    });
+    document.addEventListener('click',function(event){
+      if(!searchWrap.contains(event.target))hideResults();
     });
     document.addEventListener('keydown',function(event){
       if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
-        event.preventDefault();openSearch();
+        event.preventDefault();input.focus();input.select();
       }
-      if(event.key==='Escape'&&dialog.open) closeSearch();
+      if(event.key==='Escape')hideResults();
     });
 
     function setScale(next){
       scale=Math.max(.9,Math.min(1.3,Math.round(next*100)/100));
       document.documentElement.style.setProperty('--reader-scale',String(scale));
-      if(fontDown) fontDown.disabled=scale<=.9;
-      if(fontUp) fontUp.disabled=scale>=1.3;
+      if(fontDown)fontDown.disabled=scale<=.9;
+      if(fontUp)fontUp.disabled=scale>=1.3;
       try{sessionStorage.setItem('avelina-reader-scale',String(scale));}catch(error){}
     }
-    try{
-      var savedScale=Number(sessionStorage.getItem('avelina-reader-scale'));
-      if(savedScale>=.9&&savedScale<=1.3) scale=savedScale;
-    }catch(error){}
+    try{var savedScale=Number(sessionStorage.getItem('avelina-reader-scale'));if(savedScale>=.9&&savedScale<=1.3)scale=savedScale;}catch(error){}
     setScale(scale);
-    if(fontDown) fontDown.addEventListener('click',function(){setScale(scale-.05);});
-    if(fontUp) fontUp.addEventListener('click',function(){setScale(scale+.05);});
+    if(fontDown)fontDown.addEventListener('click',function(){setScale(scale-.05);});
+    if(fontUp)fontUp.addEventListener('click',function(){setScale(scale+.05);});
 
     if(focusButton){
       focusButton.addEventListener('click',function(){
@@ -2092,28 +2065,61 @@
         focusButton.setAttribute('aria-label',active?'Desactivar modo leitura':'Activar modo leitura');
       });
     }
-
     function updateReadingProgress(){
-      if(!progressLabel) return;
+      if(!progressLabel)return;
       var sections=Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
-      var current=sections[0];
-      var marker=window.scrollY+window.innerHeight*.28;
-      sections.forEach(function(section){
-        if(section.getBoundingClientRect().top+window.scrollY<=marker) current=section;
-      });
-      if(current){
-        var heading=current.querySelector('h1,h2,h3');
-        progressLabel.textContent=heading?heading.textContent.trim():'Leitura em curso';
-      }
+      var marker=window.scrollY+window.innerHeight*.28,current=null;
+      sections.forEach(function(section){if(section.getBoundingClientRect().top+window.scrollY<=marker)current=section;});
+      if(current){var heading=current.querySelector('h1,h2,h3');progressLabel.textContent=heading?heading.textContent.trim():'Leitura em curso';}
+      else progressLabel.textContent='Início da leitura';
     }
-    var progressQueued=false;
+    var queued=false;
     window.addEventListener('scroll',function(){
-      if(progressQueued) return;
-      progressQueued=true;
-      window.requestAnimationFrame(function(){updateReadingProgress();progressQueued=false;});
+      if(queued)return;queued=true;
+      window.requestAnimationFrame(function(){updateReadingProgress();queued=false;});
     },{passive:true});
     updateReadingProgress();
   })();
   </script>
+
+  <style>
+    /* Pesquisa integrada: campo sempre visível e resultados ancorados no próprio input. */
+    .reader-bar{overflow:visible;z-index:60}
+    .reader-actions{flex:1;justify-content:flex-end;min-width:0}
+    .inline-search{position:relative;width:min(340px,38vw);min-width:190px}
+    .inline-search .search-field{height:36px;margin:0;padding:0 10px;border:1px solid #e2e4e7;border-radius:10px;background:rgba(255,255,255,.86);box-shadow:none}
+    .inline-search .search-field:focus-within{border-color:#aab9ae;box-shadow:0 0 0 3px rgba(120,153,135,.10)}
+    .inline-search .search-field>span{font-size:18px}
+    .inline-search .search-field input{font-size:12px}
+    .inline-search .search-field kbd{flex:0 0 auto}
+    .inline-search .search-results{position:absolute;top:calc(100% + 9px);left:0;right:0;z-index:100;max-height:min(54vh,420px);overflow:auto;margin:0;padding:5px 10px;border:1px solid #e6e7e9;border-radius:13px;background:rgba(255,255,255,.98);box-shadow:0 14px 38px rgba(25,30,28,.13);backdrop-filter:blur(16px)}
+    .inline-search .search-results[hidden]{display:none}
+    .inline-search .search-result{padding:11px 8px;border-top:1px solid #eff0f1}
+    .inline-search .search-result:first-of-type{border-top:0}
+    .inline-search .search-result strong{font-size:12px}
+    .inline-search .search-result span{font-size:10px}
+    .inline-search .search-empty{padding:12px 8px;margin:0}
+    .inline-search .search-result-count{padding:8px;color:#777;font-size:10px}
+    .search-dialog{display:none!important}
+    @media(max-width:820px){
+      .reader-bar{gap:10px}
+      .reader-actions{gap:4px}
+      .inline-search{width:min(300px,36vw);min-width:170px}
+      .inline-search .search-field kbd{display:none}
+    }
+    @media(max-width:560px){
+      .reader-bar{align-items:center;flex-wrap:wrap;padding:8px;gap:7px}
+      .reader-context{max-width:100%;width:100%;font-size:9px}
+      .reader-actions{width:100%;justify-content:space-between;gap:5px}
+      .inline-search{flex:1;width:auto;min-width:0}
+      .inline-search .search-field{height:34px;padding-inline:8px}
+      .inline-search .search-field input{font-size:11px}
+      .reader-action{flex:0 0 auto}
+      .reader-action.focus-toggle>span:last-child{display:inline}
+      .inline-search .search-results{max-height:48vh}
+      html{scroll-padding-top:164px}
+    }
+  </style>
+
 </body>
 </html>
