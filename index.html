@@ -2086,6 +2086,7 @@
         <div class="blog-admin-toolbar">
           <p id="blog-admin-identity" class="blog-muted"></p>
           <button type="button" class="blog-secondary" id="blog-logout">Terminar sessão</button>
+          <button type="button" class="blog-secondary" id="blog-text-edit-toggle" hidden>Editar textos do site</button>
         </div>
         <div class="blog-admin-columns">
           <aside class="blog-post-sidebar">
@@ -2164,6 +2165,31 @@
     @media(prefers-reduced-motion:reduce){.blog-editor-panel{scroll-behavior:auto}}
   </style>
 
+
+<style>
+  .site-text-editable{border-radius:3px;transition:background .15s ease,outline-color .15s ease}
+  body.site-text-edit-mode [data-site-text-key]{cursor:text;outline:1px dashed rgba(45,112,79,.42);outline-offset:3px;background:rgba(227,241,231,.25)}
+  body.site-text-edit-mode [data-site-text-key]:hover{outline:2px solid #367c57;background:rgba(227,241,231,.55)}
+  .site-text-edit-mode [data-site-text-key]:focus{outline:2px solid #367c57}
+  #site-text-editor-dialog{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:20px;background:rgba(16,22,18,.36);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+  #site-text-editor-dialog[hidden]{display:none}
+  .site-text-editor-card{width:min(560px,100%);padding:24px;border:1px solid rgba(0,0,0,.08);border-radius:20px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.2)}
+  .site-text-editor-card h3{margin:0 0 6px;font-size:20px;letter-spacing:-.035em}
+  .site-text-editor-card p{margin:0 0 16px;color:#6e756f;font-size:12px;line-height:1.55}
+  .site-text-editor-card label{display:block;margin-bottom:7px;font-size:12px;font-weight:600}
+  .site-text-editor-card textarea{width:100%;min-height:150px;resize:vertical;padding:13px;border:1px solid #dfe4df;border-radius:12px;background:#fafbfa;color:#202520;font:inherit;font-size:14px;line-height:1.65}
+  .site-text-editor-card textarea:focus{outline:2px solid rgba(54,124,87,.24);border-color:#6c9c7d}
+  .site-text-editor-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:14px}
+  .site-text-editor-actions button{min-height:40px;padding:0 14px;border:0;border-radius:10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+  .site-text-save{background:#245b46;color:#fff}
+  .site-text-cancel,.site-text-restore{background:#f0f2f0;color:#3d463f}
+  .site-text-editor-feedback{min-height:18px;margin-top:10px!important;color:#9a4b3d!important}
+  #site-text-edit-indicator{position:fixed;z-index:10040;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid rgba(40,80,54,.16);border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 8px 30px rgba(0,0,0,.12);font-size:12px;color:#244b34;backdrop-filter:blur(14px)}
+  #site-text-edit-indicator[hidden]{display:none}
+  #site-text-edit-indicator button{border:0;background:#245b46;color:#fff;border-radius:999px;padding:7px 11px;font:inherit;font-size:11px;cursor:pointer}
+  @media(max-width:560px){.site-text-editor-card{padding:19px;border-radius:18px}#site-text-edit-indicator{width:calc(100% - 28px);justify-content:space-between;bottom:12px}}
+</style>
+
   <script type="module">
     import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
     const BLOG_URL = 'https://dbusupmalnmfvxazndnp.supabase.co';
@@ -2177,6 +2203,160 @@
     let currentUser = null;
     let categories = [];
     let posts = [];
+
+    let siteTextEditMode = false;
+    let activeSiteTextTarget = null;
+    const siteTextOverrides = new Map();
+
+    function siteTextNodeKey(node){
+      const parent=node.parentElement;
+      if(!parent)return null;
+      const path=[];
+      let el=parent;
+      while(el && el!==document.body){
+        if(el.id){path.unshift('#'+el.id);break;}
+        let position=1;
+        for(let sibling=el.previousElementSibling;sibling;sibling=sibling.previousElementSibling){
+          if(sibling.tagName===el.tagName)position++;
+        }
+        path.unshift(el.tagName.toLowerCase()+':'+position);
+        el=el.parentElement;
+      }
+      const textIndex=Array.prototype.indexOf.call(parent.childNodes,node);
+      return 'v1/'+path.join('/')+'/text:'+textIndex;
+    }
+
+    async function loadSiteTextOverrides(){
+      const result=await blogClient.from('site_texts').select('text_key,value,original_value');
+      if(result.error){console.warn('Site text overrides unavailable:',result.error.message);return;}
+      (result.data||[]).forEach(row=>siteTextOverrides.set(row.text_key,row));
+      const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+      const records=[];
+      let node;
+      while((node=walker.nextNode())){
+        if(!node.nodeValue||!node.nodeValue.trim())continue;
+        const parent=node.parentElement;
+        if(!parent||parent.closest('script,style,noscript,textarea,input,select,option,svg,template,[contenteditable="true"],#blog-editor,#blog-editor-open,#blog-public-posts'))continue;
+        if(parent.closest('[hidden]'))continue;
+        if(parent.closest('.search-results'))continue;
+        records.push({node,key:siteTextNodeKey(node),original:node.nodeValue});
+      }
+      records.forEach(record=>{
+        if(!record.key||!record.node.parentNode)return;
+        const span=document.createElement('span');
+        span.dataset.siteTextKey=record.key;
+        span.dataset.siteTextOriginal=record.original;
+        span.className='site-text-editable';
+        const saved=siteTextOverrides.get(record.key);
+        span.textContent=saved?saved.value:record.original;
+        record.node.parentNode.replaceChild(span,record.node);
+      });
+    }
+
+    function setSiteTextEditMode(enabled){
+      siteTextEditMode=!!enabled && currentUser?.app_metadata?.role==='admin';
+      document.body.classList.toggle('site-text-edit-mode',siteTextEditMode);
+      const toggle=$('blog-text-edit-toggle');
+      if(toggle){toggle.hidden=currentUser?.app_metadata?.role!=='admin';toggle.textContent=siteTextEditMode?'Terminar edição':'Editar textos do site';}
+      const indicator=document.getElementById('site-text-edit-indicator');
+      if(indicator)indicator.hidden=!siteTextEditMode;
+    }
+
+    function ensureSiteTextEditor(){
+      if(document.getElementById('site-text-editor-dialog'))return;
+      const dialog=document.createElement('div');
+      dialog.id='site-text-editor-dialog';
+      dialog.hidden=true;
+      dialog.innerHTML='<section class="site-text-editor-card" role="dialog" aria-modal="true" aria-labelledby="site-text-editor-title"><h3 id="site-text-editor-title">Editar texto do site</h3><p>Altere este trecho. A formatação e a estrutura da página são preservadas.</p><label for="site-text-editor-value">Conteúdo</label><textarea id="site-text-editor-value" maxlength="12000"></textarea><div class="site-text-editor-actions"><button type="button" class="site-text-restore" id="site-text-restore">Restaurar original</button><button type="button" class="site-text-cancel" id="site-text-cancel">Cancelar</button><button type="button" class="site-text-save" id="site-text-save">Guardar alteração</button></div><p class="site-text-editor-feedback" id="site-text-editor-feedback" role="status" aria-live="polite"></p></section>';
+      document.body.appendChild(dialog);
+      const indicator=document.createElement('div');
+      indicator.id='site-text-edit-indicator';
+      indicator.hidden=true;
+      indicator.innerHTML='<span>Modo de edição activo · seleccione um texto</span><button type="button" id="site-text-edit-exit">Concluir</button>';
+      document.body.appendChild(indicator);
+      $('site-text-cancel').addEventListener('click',closeSiteTextEditor);
+      dialog.addEventListener('click',event=>{if(event.target===dialog)closeSiteTextEditor();});
+      $('site-text-editor-value').addEventListener('keydown',event=>{
+        if((event.ctrlKey||event.metaKey)&&event.key==='Enter')saveSiteTextEdit();
+        if(event.key==='Escape')closeSiteTextEditor();
+      });
+      $('site-text-save').addEventListener('click',saveSiteTextEdit);
+      $('site-text-restore').addEventListener('click',restoreSiteTextOriginal);
+      $('site-text-edit-exit').addEventListener('click',()=>setSiteTextEditMode(false));
+    }
+
+    function openSiteTextEditor(target){
+      if(!siteTextEditMode||!target)return;
+      ensureSiteTextEditor();
+      activeSiteTextTarget=target;
+      $('site-text-editor-value').value=target.textContent;
+      $('site-text-editor-feedback').textContent='';
+      const saved=siteTextOverrides.get(target.dataset.siteTextKey);
+      $('site-text-restore').hidden=!saved;
+      $('site-text-editor-dialog').hidden=false;
+      $('site-text-editor-value').focus();
+      $('site-text-editor-value').select();
+    }
+
+    function closeSiteTextEditor(){
+      const dialog=$('site-text-editor-dialog');
+      if(dialog)dialog.hidden=true;
+      activeSiteTextTarget=null;
+    }
+
+    async function saveSiteTextEdit(){
+      if(!activeSiteTextTarget||!currentUser)return;
+      const target=activeSiteTextTarget;
+      const value=$('site-text-editor-value').value;
+      const key=target.dataset.siteTextKey;
+      const original=target.dataset.siteTextOriginal||target.textContent;
+      const button=$('site-text-save');
+      button.disabled=true;
+      $('site-text-editor-feedback').textContent='A guardar…';
+      try{
+        const result=await blogClient.from('site_texts').upsert({
+          text_key:key,value,original_value:original,updated_by:currentUser.id,updated_at:new Date().toISOString()
+        },{onConflict:'text_key'});
+        if(result.error)throw result.error;
+        target.textContent=value;
+        siteTextOverrides.set(key,{text_key:key,value,original_value:original});
+        $('site-text-restore').hidden=false;
+        $('site-text-editor-feedback').textContent='Alteração guardada e publicada.';
+        $('site-text-editor-feedback').style.color='#3f7651';
+      }catch(error){
+        $('site-text-editor-feedback').textContent='Não foi possível guardar: '+(error.message||'erro desconhecido');
+      }finally{button.disabled=false;}
+    }
+
+    async function restoreSiteTextOriginal(){
+      if(!activeSiteTextTarget||!currentUser)return;
+      const target=activeSiteTextTarget;
+      const key=target.dataset.siteTextKey;
+      const saved=siteTextOverrides.get(key);
+      if(!saved)return;
+      const button=$('site-text-restore');
+      button.disabled=true;
+      try{
+        const result=await blogClient.from('site_texts').delete().eq('text_key',key);
+        if(result.error)throw result.error;
+        target.textContent=target.dataset.siteTextOriginal||saved.original_value;
+        siteTextOverrides.delete(key);
+        $('site-text-editor-feedback').textContent='Texto original restaurado.';
+        $('site-text-editor-feedback').style.color='#3f7651';
+        button.hidden=true;
+      }catch(error){
+        $('site-text-editor-feedback').textContent='Não foi possível restaurar: '+(error.message||'erro desconhecido');
+      }finally{button.disabled=false;}
+    }
+
+    document.addEventListener('click',event=>{
+      if(!siteTextEditMode)return;
+      const target=event.target.closest('[data-site-text-key]');
+      if(!target)return;
+      event.preventDefault();
+      event.stopPropagation();
+      openSiteTextEditor(target);
+    },true);
 
     function slugify(value){return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,75)||'publicacao';}
     function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -2352,6 +2532,7 @@
         $('blog-auth-view').hidden=true;
         $('blog-admin-view').hidden=false;
         $('blog-admin-identity').textContent='Sessão: '+currentUser.email+' · '+currentUser.app_metadata.role;
+        setSiteTextEditMode(false);
         try{await loadAdminData();}
         catch(err){showFeedback('blog-save-feedback','A sessão foi iniciada, mas não foi possível carregar os conteúdos: '+(err?.message||'erro desconhecido'));}
       }catch(error){
@@ -2362,7 +2543,12 @@
       }finally{button.disabled=false;}
     });
 
-    $('blog-logout').addEventListener('click',async()=>{await blogClient.auth.signOut();currentUser=null;$('blog-admin-view').hidden=true;$('blog-auth-view').hidden=false;$('blog-login-password').value='';});
+    $('blog-logout').addEventListener('click',async()=>{await blogClient.auth.signOut();currentUser=null;setSiteTextEditMode(false);$('blog-admin-view').hidden=true;$('blog-auth-view').hidden=false;$('blog-login-password').value='';});
+    $('blog-text-edit-toggle').addEventListener('click',()=>{
+      const next=!siteTextEditMode;
+      if(next)closeEditor();
+      setSiteTextEditMode(next);
+    });
     $('blog-post-form').addEventListener('submit',async e=>{
       e.preventDefault();if(!currentUser)return;
       const save=$('blog-post-form').querySelector('[type=submit]');save.disabled=true;showFeedback('blog-save-feedback','A guardar…',true);
@@ -2391,9 +2577,11 @@
       resetPostForm();await loadAdminData();showFeedback('blog-save-feedback','Publicação eliminada.',true);
     });
 
+    ensureSiteTextEditor();
+    await loadSiteTextOverrides();
     loadPublicPosts();
     const {data:sessionData}=await blogClient.auth.getSession();
-    if(sessionData.session){const u=await blogClient.auth.getUser();if(u.data.user&&['admin','editor'].includes(u.data.user.app_metadata?.role)){currentUser=u.data.user;$('blog-auth-view').hidden=true;$('blog-admin-view').hidden=false;$('blog-admin-identity').textContent='Sessão: '+currentUser.email+' · '+currentUser.app_metadata.role;try{await loadAdminData();}catch{}}}
+    if(sessionData.session){const u=await blogClient.auth.getUser();if(u.data.user&&['admin','editor'].includes(u.data.user.app_metadata?.role)){currentUser=u.data.user;$('blog-auth-view').hidden=true;$('blog-admin-view').hidden=false;$('blog-admin-identity').textContent='Sessão: '+currentUser.email+' · '+currentUser.app_metadata.role;setSiteTextEditMode(false);try{await loadAdminData();}catch{}}}
   </script>
 
   <a class="floating-top" href="#inicio" aria-label="Voltar ao início">↑</a>
