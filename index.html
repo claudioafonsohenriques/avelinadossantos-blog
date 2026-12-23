@@ -2279,7 +2279,7 @@
       });
       $('site-text-save').addEventListener('click',saveSiteTextEdit);
       $('site-text-restore').addEventListener('click',restoreSiteTextOriginal);
-      $('site-text-edit-exit').addEventListener('click',()=>{if(siteTextEditMode){setSiteTextEditMode(false);}else{closeEditor();setSiteTextEditMode(false);}});
+      $('site-text-edit-exit').addEventListener('click',()=>{if(siteTextEditMode){setSiteTextEditMode(false);}else{closeEditor();setSiteTextEditMode(true);}});
     }
 
     function openSiteTextEditor(target){
@@ -2529,7 +2529,7 @@
         $('blog-auth-view').hidden=true;
         $('blog-admin-view').hidden=false;
         $('blog-admin-identity').textContent='Sessão: '+currentUser.email+' · '+currentUser.app_metadata.role;
-        setSiteTextEditMode(true);
+        setSiteTextEditMode(false);
         try{await loadAdminData();}
         catch(err){showFeedback('blog-save-feedback','A sessão foi iniciada, mas não foi possível carregar os conteúdos: '+(err?.message||'erro desconhecido'));}
       }catch(error){
