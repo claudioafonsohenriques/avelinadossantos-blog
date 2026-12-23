@@ -2290,7 +2290,7 @@
         record.node.parentNode.replaceChild(span,record.node);
       });
       (result.data||[]).forEach(row=>{
-        const match=row.text_key.match(/^v1\\/content-blocks\\/(activacao|campanhas|recall)\\/(heading|paragraph)\\/([a-z0-9-]+)$/);
+        const match=row.text_key.match(/^v1\/content-blocks\/(activacao|campanhas|recall)\/(heading|paragraph)\/([a-z0-9-]+)$/);
         if(!match)return;
         const container=document.querySelector('[data-keyword-blocks="'+match[1]+'"]');
         if(!container)return;
