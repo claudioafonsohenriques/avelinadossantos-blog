@@ -2694,5 +2694,42 @@
   }
 </style>
 
+
+<script>
+  // A abertura/fecho do painel editorial não depende do módulo Supabase.
+  (function () {
+    function initEditorialPanel() {
+      var trigger = document.getElementById('blog-editor-open');
+      var backdrop = document.getElementById('blog-editor');
+      var close = document.getElementById('blog-editor-close');
+      if (!trigger || !backdrop) return;
+      function openPanel() {
+        backdrop.hidden = false;
+        backdrop.style.display = 'grid';
+        document.body.style.overflow = 'hidden';
+      }
+      function closePanel() {
+        backdrop.hidden = true;
+        backdrop.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+      trigger.addEventListener('click', openPanel);
+      if (close) close.addEventListener('click', closePanel);
+      backdrop.addEventListener('click', function (event) {
+        if (event.target === backdrop) closePanel();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !backdrop.hidden) closePanel();
+      });
+      closePanel();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initEditorialPanel, { once: true });
+    } else {
+      initEditorialPanel();
+    }
+  })();
+</script>
+
 </body>
 </html>
