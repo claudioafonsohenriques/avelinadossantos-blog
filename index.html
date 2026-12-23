@@ -2022,6 +2022,224 @@
     </section>
   </main>
 
+
+  <section class="wrap section" id="blog-publicacoes" aria-labelledby="blog-publicacoes-title">
+    <div class="section-heading">
+      <p class="section-index">06 / Publicações</p>
+      <div>
+        <h2 id="blog-publicacoes-title">Ideias, investigação e novas leituras.</h2>
+        <p>Artigos e actualizações editoriais publicados neste espaço.</p>
+      </div>
+    </div>
+    <div id="blog-public-posts" class="blog-post-grid" aria-live="polite"><p class="blog-muted">A carregar publicações…</p></div>
+  </section>
+
+  <button class="blog-editor-trigger" id="blog-editor-open" type="button">Área editorial <span aria-hidden="true">↗</span></button>
+  <div class="blog-editor-backdrop" id="blog-editor" hidden>
+    <section class="blog-editor-panel" role="dialog" aria-modal="true" aria-labelledby="blog-editor-title">
+      <header class="blog-editor-head">
+        <div><span class="blog-editor-kicker">AVELINA DOS SANTOS · CMS</span><h2 id="blog-editor-title">Área editorial</h2></div>
+        <button type="button" class="blog-editor-close" id="blog-editor-close" aria-label="Fechar">×</button>
+      </header>
+      <div id="blog-auth-view" class="blog-editor-body">
+        <p class="blog-muted">Inicie sessão com uma das contas editoriais autorizadas para gerir publicações.</p>
+        <form id="blog-login-form" class="blog-form">
+          <label>E-mail<input id="blog-login-email" type="email" autocomplete="username" required></label>
+          <label>Palavra-passe<input id="blog-login-password" type="password" autocomplete="current-password" required></label>
+          <button class="blog-primary" type="submit">Entrar na área editorial</button>
+          <p class="blog-feedback" id="blog-auth-feedback" role="status"></p>
+        </form>
+      </div>
+      <div id="blog-admin-view" class="blog-editor-body" hidden>
+        <div class="blog-admin-toolbar">
+          <p id="blog-admin-identity" class="blog-muted"></p>
+          <button type="button" class="blog-secondary" id="blog-logout">Terminar sessão</button>
+        </div>
+        <div class="blog-admin-columns">
+          <aside class="blog-post-sidebar">
+            <button type="button" class="blog-primary" id="blog-new-post">+ Nova publicação</button>
+            <div id="blog-admin-post-list" class="blog-admin-post-list"></div>
+          </aside>
+          <form id="blog-post-form" class="blog-form blog-post-form">
+            <input type="hidden" id="blog-post-id">
+            <label>Título<input id="blog-post-title" maxlength="180" required placeholder="Título do artigo"></label>
+            <label>Resumo<textarea id="blog-post-excerpt" rows="2" maxlength="320" placeholder="Uma apresentação breve"></textarea></label>
+            <div class="blog-form-row">
+              <label>Categoria<select id="blog-post-category"><option value="">Sem categoria</option></select></label>
+              <label>Nova categoria<input id="blog-new-category" maxlength="80" placeholder="Criar categoria"></label>
+            </div>
+            <label>Etiquetas, separadas por vírgulas<input id="blog-post-tags" placeholder="marca, comunicação, investigação"></label>
+            <label>Conteúdo<textarea id="blog-post-content" rows="12" required placeholder="Escreva o conteúdo da publicação…"></textarea></label>
+            <label>Imagem de capa<input id="blog-post-cover" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><span class="blog-field-note">JPEG, PNG, WebP ou AVIF · máximo 8 MB</span></label>
+            <label>Estado<select id="blog-post-status"><option value="draft">Rascunho</option><option value="published">Publicado</option><option value="archived">Arquivado</option></select></label>
+            <div class="blog-form-actions"><button class="blog-primary" type="submit">Guardar publicação</button><button class="blog-secondary" type="button" id="blog-delete-post" hidden>Eliminar</button></div>
+            <p class="blog-feedback" id="blog-save-feedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    #blog-publicacoes{padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px);border-top:1px solid rgba(35,45,38,.09)}
+    .blog-post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+    .blog-post-card{min-width:0;padding:24px;border:1px solid rgba(35,45,38,.09);border-radius:18px;background:rgba(255,255,255,.64)}
+    .blog-post-card img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:18px}
+    .blog-post-meta,.blog-muted,.blog-field-note{color:#777f79;font-size:13px;line-height:1.6}
+    .blog-post-card h3{font-size:clamp(19px,2vw,24px);line-height:1.25;letter-spacing:-.025em;margin:8px 0 10px;color:#202722}
+    .blog-post-card p{color:#5d665f;line-height:1.75;font-size:14px}
+    .blog-editor-trigger{position:fixed;z-index:8000;right:22px;bottom:22px;border:1px solid rgba(30,55,40,.14);border-radius:999px;background:#243f32;color:#fff;padding:12px 17px;font:600 13px inherit;box-shadow:0 8px 28px rgba(20,35,26,.16);cursor:pointer}
+    .blog-editor-trigger span{margin-left:8px;opacity:.7}
+    .blog-editor-backdrop{position:fixed;z-index:10000;inset:0;background:rgba(14,20,16,.48);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
+    .blog-editor-backdrop[hidden]{display:none}
+    .blog-editor-panel{width:min(1040px,100%);max-height:min(92vh,920px);overflow:auto;background:#fbfcfa;border:1px solid rgba(255,255,255,.65);border-radius:22px;box-shadow:0 28px 90px rgba(0,0,0,.22);color:#202722}
+    .blog-editor-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:20px 26px;background:rgba(251,252,250,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(35,45,38,.09)}
+    .blog-editor-kicker{font-size:10px;letter-spacing:.13em;color:#718075;font-weight:700}
+    .blog-editor-head h2{font-size:22px;letter-spacing:-.03em;margin:5px 0 0}
+    .blog-editor-close{width:36px;height:36px;border:0;border-radius:50%;background:#eef1ed;color:#27372c;font-size:24px;cursor:pointer}
+    .blog-editor-body{padding:24px 26px 28px}
+    .blog-form{display:grid;gap:14px}
+    .blog-form label{display:grid;gap:7px;font-size:12px;font-weight:650;color:#465148}
+    .blog-form input,.blog-form textarea,.blog-form select{width:100%;min-width:0;border:1px solid #dfe5df;border-radius:10px;background:#fff;padding:11px 12px;color:#202722;font:400 14px/1.5 inherit;outline:none}
+    .blog-form input:focus,.blog-form textarea:focus,.blog-form select:focus{border-color:#78917f;box-shadow:0 0 0 3px rgba(87,125,99,.12)}
+    .blog-form textarea{resize:vertical}
+    .blog-primary,.blog-secondary{border:0;border-radius:10px;padding:11px 15px;font:600 13px inherit;cursor:pointer}
+    .blog-primary{background:#294b38;color:white}
+    .blog-secondary{background:#edf1ed;color:#34463a}
+    .blog-primary:disabled,.blog-secondary:disabled{opacity:.55;cursor:wait}
+    .blog-feedback{min-height:18px;margin:0;font-size:12px;color:#9a4b3d}
+    .blog-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .blog-field-note{font-weight:400;font-size:11px}
+    .blog-admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+    .blog-admin-columns{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,1.6fr);gap:22px}
+    .blog-post-sidebar{min-width:0}
+    .blog-post-sidebar>.blog-primary{width:100%;margin-bottom:12px}
+    .blog-admin-post-list{display:grid;gap:7px}
+    .blog-admin-post-item{display:block;width:100%;text-align:left;padding:11px;border:1px solid #e4e9e4;border-radius:10px;background:#fff;color:#344238;cursor:pointer;font:500 12px/1.4 inherit}
+    .blog-admin-post-item small{display:block;color:#7a847c;margin-top:4px}
+    .blog-form-actions{display:flex;gap:9px;flex-wrap:wrap}
+    @media(max-width:700px){.blog-post-grid{grid-template-columns:1fr}.blog-editor-backdrop{padding:0;place-items:end center}.blog-editor-panel{width:100%;max-height:96vh;border-radius:20px 20px 0 0}.blog-editor-head{padding:17px 18px}.blog-editor-body{padding:18px}.blog-admin-columns{grid-template-columns:1fr}.blog-admin-post-list{grid-template-columns:repeat(2,minmax(0,1fr))}.blog-form-row{grid-template-columns:1fr}.blog-editor-trigger{right:14px;bottom:14px;padding:11px 14px}}
+    @media(prefers-reduced-motion:reduce){.blog-editor-panel{scroll-behavior:auto}}
+  </style>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    const BLOG_URL = 'https://dbusupmalnmfvxazndnp.supabase.co';
+    const BLOG_KEY = 'sb_publishable_uLdgy1G62Lk8cmeUUfISiA_f8cuTHSm';
+    const ADMIN_BOOTSTRAP_URL = BLOG_URL + '/functions/v1/bootstrap-blog-admins';
+    const blogClient = createClient(BLOG_URL, BLOG_KEY);
+    const allowedAdmins = ['avelinadossantoslina@gmail.com','claudioafonsohenriques8@gmail.com'];
+    const $ = (id) => document.getElementById(id);
+    const backdrop = $('blog-editor');
+    let currentUser = null;
+    let categories = [];
+    let posts = [];
+
+    function slugify(value){return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,75)||'publicacao';}
+    function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function showFeedback(id,message,good=false){const el=$(id);el.textContent=message;el.style.color=good?'#3f7651':'#9a4b3d';}
+    function openEditor() {backdrop.hidden=false;document.body.style.overflow='hidden';}
+    function closeEditor(){backdrop.hidden=true;document.body.style.overflow='';}
+    $('blog-editor-open').addEventListener('click',openEditor);
+    $('blog-editor-close').addEventListener('click',closeEditor);
+    backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeEditor();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!backdrop.hidden)closeEditor();});
+
+    function renderPublicPosts(){
+      const target=$('blog-public-posts');
+      if(!posts.length){target.innerHTML='<p class="blog-muted">Ainda não existem publicações. Os novos artigos aparecerão aqui depois de publicados.</p>';return;}
+      target.innerHTML=posts.filter(p=>p.status==='published').map(p=>{
+        const category=p.categories?.name||'Publicação';
+        const date=p.published_at?new Date(p.published_at).toLocaleDateString('pt-AO',{year:'numeric',month:'long',day:'numeric'}):'';
+        const cover=p.cover_image_path?blogClient.storage.from('blog-media').getPublicUrl(p.cover_image_path).data.publicUrl:'';
+        return '<article class="blog-post-card">'+(cover?'<img loading="lazy" src="'+escapeHtml(cover)+'" alt="">':'')+'<div class="blog-post-meta">'+escapeHtml(category)+(date?' · '+escapeHtml(date):'')+'</div><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.excerpt||'')+'</p><details><summary>Continuar a leitura</summary><div style="white-space:pre-wrap;line-height:1.8;margin-top:14px;color:#4e5951">'+escapeHtml(p.content)+'</div></details></article>';
+      }).join('');
+    }
+
+    async function loadPublicPosts(){
+      const {data,error}=await blogClient.from('posts').select('id,title,slug,excerpt,content,status,published_at,cover_image_path,categories(name)').eq('status','published').order('published_at',{ascending:false});
+      if(error){$('blog-public-posts').innerHTML='<p class="blog-muted">Não foi possível carregar as publicações neste momento.</p>';return;}
+      posts=data||[];renderPublicPosts();
+    }
+
+    async function loadAdminData(){
+      const [postResult,categoryResult]=await Promise.all([
+        blogClient.from('posts').select('id,title,slug,excerpt,content,status,published_at,cover_image_path,category_id,categories(name)').order('updated_at',{ascending:false}),
+        blogClient.from('categories').select('id,name,slug').order('name')
+      ]);
+      if(postResult.error||categoryResult.error)throw new Error(postResult.error?.message||categoryResult.error?.message||'Falha ao carregar dados.');
+      posts=postResult.data||[];categories=categoryResult.data||[];
+      $('blog-post-category').innerHTML='<option value="">Sem categoria</option>'+categories.map(c=>'<option value="'+c.id+'">'+escapeHtml(c.name)+'</option>').join('');
+      $('blog-admin-post-list').innerHTML=posts.map(p=>'<button type="button" class="blog-admin-post-item" data-blog-post="'+p.id+'">'+escapeHtml(p.title)+'<small>'+escapeHtml(p.status)+'</small></button>').join('')||'<p class="blog-muted">Ainda sem publicações.</p>';
+      $('blog-admin-post-list').querySelectorAll('[data-blog-post]').forEach(btn=>btn.addEventListener('click',()=>editPost(btn.dataset.blogPost)));
+      renderPublicPosts();
+    }
+
+    function resetPostForm(){
+      $('blog-post-form').reset();$('blog-post-id').value='';$('blog-delete-post').hidden=true;showFeedback('blog-save-feedback','');
+    }
+    function editPost(id){
+      const p=posts.find(item=>item.id===id);if(!p)return;
+      $('blog-post-id').value=p.id;$('blog-post-title').value=p.title;$('blog-post-excerpt').value=p.excerpt||'';
+      $('blog-post-category').value=p.category_id||'';$('blog-post-content').value=p.content||'';
+      $('blog-post-status').value=p.status;$('blog-post-tags').value='';
+      $('blog-delete-post').hidden=false;showFeedback('blog-save-feedback','');
+    }
+    $('blog-new-post').addEventListener('click',resetPostForm);
+
+    $('blog-login-form').addEventListener('submit',async e=>{
+      e.preventDefault();const email=$('blog-login-email').value.trim().toLowerCase();const password=$('blog-login-password').value;
+      const feedback=$('blog-auth-feedback');feedback.textContent='A autenticar…';
+      const {data,error}=await blogClient.auth.signInWithPassword({email,password});
+      if(error){feedback.textContent='Não foi possível iniciar sessão. Verifique o e-mail, a palavra-passe e a confirmação do endereço.';return;}
+      currentUser=data.user;
+      if(allowedAdmins.includes(email)){
+        feedback.textContent='A validar permissões administrativas…';
+        const boot=await fetch(ADMIN_BOOTSTRAP_URL,{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token,'Content-Type':'application/json'},body:'{}'});
+        if(boot.ok){await blogClient.auth.refreshSession();const refreshed=await blogClient.auth.getUser();currentUser=refreshed.data.user;}
+      }
+      const userResult=await blogClient.auth.getUser();currentUser=userResult.data.user;
+      if(!['admin','editor'].includes(currentUser?.app_metadata?.role)){
+        await blogClient.auth.signOut();feedback.textContent='Esta conta ainda não tem permissões editoriais. Confirme o e-mail e tente novamente.';return;
+      }
+      $('blog-auth-view').hidden=true;$('blog-admin-view').hidden=false;
+      $('blog-admin-identity').textContent='Sessão: '+currentUser.email+' · '+currentUser.app_metadata.role;
+      try{await loadAdminData();}catch(err){showFeedback('blog-save-feedback','Erro ao carregar a área editorial.');}
+    });
+
+    $('blog-logout').addEventListener('click',async()=>{await blogClient.auth.signOut();currentUser=null;$('blog-admin-view').hidden=true;$('blog-auth-view').hidden=false;$('blog-login-password').value='';});
+    $('blog-post-form').addEventListener('submit',async e=>{
+      e.preventDefault();if(!currentUser)return;
+      const save=$('blog-post-form').querySelector('[type=submit]');save.disabled=true;showFeedback('blog-save-feedback','A guardar…',true);
+      try{
+        const title=$('blog-post-title').value.trim();const content=$('blog-post-content').value.trim();
+        let categoryId=$('blog-post-category').value;const newCategory=$('blog-new-category').value.trim();
+        if(newCategory){const slug=slugify(newCategory);let found=categories.find(c=>c.slug===slug);if(!found){const ins=await blogClient.from('categories').insert({name:newCategory,slug}).select().single();if(ins.error)throw ins.error;found=ins.data;categories.push(found);$('blog-post-category').insertAdjacentHTML('beforeend','<option value="'+found.id+'">'+escapeHtml(found.name)+'</option>');}categoryId=found.id;}
+        let coverPath=null;const existing=posts.find(p=>p.id===$('blog-post-id').value);coverPath=existing?.cover_image_path||null;
+        const file=$('blog-post-cover').files[0];
+        if(file){if(file.size>8*1024*1024)throw new Error('A imagem excede o limite de 8 MB.');const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');coverPath=currentUser.id+'/'+crypto.randomUUID()+'-'+safeName;const upload=await blogClient.storage.from('blog-media').upload(coverPath,file,{upsert:false,contentType:file.type});if(upload.error)throw upload.error;}
+        const status=$('blog-post-status').value;
+        const record={title,slug:slugify(title),excerpt:$('blog-post-excerpt').value.trim(),content,category_id:categoryId||null,cover_image_path:coverPath,status,published_at:status==='published'?(existing?.published_at||new Date().toISOString()):null,author_id:currentUser.id};
+        let saved;
+        if(existing){const result=await blogClient.from('posts').update(record).eq('id',existing.id).select().single();if(result.error)throw result.error;saved=result.data;}
+        else{const result=await blogClient.from('posts').insert(record).select().single();if(result.error)throw result.error;saved=result.data;}
+        const tagNames=$('blog-post-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+        if(tagNames.length){const tagIds=[];for(const name of tagNames){const slug=slugify(name);const tag=await blogClient.from('tags').upsert({name,slug},{onConflict:'slug'}).select('id').single();if(tag.error)throw tag.error;tagIds.push(tag.data.id);}await blogClient.from('post_tags').delete().eq('post_id',saved.id);const links=await blogClient.from('post_tags').insert(tagIds.map(tag_id=>({post_id:saved.id,tag_id})));if(links.error)throw links.error;}
+        resetPostForm();await loadAdminData();showFeedback('blog-save-feedback','Publicação guardada com sucesso.',true);
+      }catch(err){showFeedback('blog-save-feedback',err.message||'Não foi possível guardar a publicação.');}
+      finally{save.disabled=false;}
+    });
+    $('blog-delete-post').addEventListener('click',async()=>{
+      const id=$('blog-post-id').value;if(!id||!window.confirm('Eliminar definitivamente esta publicação?'))return;
+      const {error}=await blogClient.from('posts').delete().eq('id',id);if(error){showFeedback('blog-save-feedback',error.message);return;}
+      resetPostForm();await loadAdminData();showFeedback('blog-save-feedback','Publicação eliminada.',true);
+    });
+
+    loadPublicPosts();
+    const {data:sessionData}=await blogClient.auth.getSession();
+    if(sessionData.session){const u=await blogClient.auth.getUser();if(u.data.user&&['admin','editor'].includes(u.data.user.app_metadata?.role)){currentUser=u.data.user;$('blog-auth-view').hidden=true;$('blog-admin-view').hidden=false;$('blog-admin-identity').textContent='Sessão: '+currentUser.email+' · '+currentUser.app_metadata.role;try{await loadAdminData();}catch{}}}
+  </script>
+
   <a class="floating-top" href="#inicio" aria-label="Voltar ao início">↑</a>
 
   <footer class="wrap">
