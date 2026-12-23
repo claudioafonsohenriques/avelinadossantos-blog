@@ -1,434 +1,445 @@
-# Sistema de Criação de Monografias
-
-> Especificação funcional, académica e técnica para transformar o actual site num ambiente digital de criação, edição, revisão e exportação de monografias, orientado pelas normas académicas fornecidas pelo utilizador.
-
-## 1. Visão do produto
-
-O projecto deve evoluir de um site de apresentação de uma monografia para uma plataforma onde cada utilizador possa criar e gerir trabalhos académicos completos, desde a definição do tema até à versão final pronta para revisão e entrega.
-
-O sistema não deve limitar-se a apresentar modelos visuais. Cada secção, campo, referência, citação e elemento estrutural deve ser editável, persistente e recuperável. O documento deve poder ser reorganizado sem perder conteúdo e exportado com a formatação académica definida.
-
-### Objectivos principais
-
-- Criar e gerir uma ou várias monografias por utilizador.
-- Guiar a elaboração do trabalho por etapas académicas.
-- Aplicar automaticamente as regras de estrutura e formatação do guia fornecido.
-- Permitir edição directa do conteúdo, com títulos, subtítulos, parágrafos, tabelas, imagens, gráficos e outros elementos.
-- Gerir citações no texto e referências bibliográficas de forma consistente.
-- Guardar automaticamente as alterações e manter histórico de versões.
-- Validar a estrutura e assinalar elementos em falta ou inconsistências.
-- Gerar uma pré-visualização fiel e exportar o trabalho para DOCX e PDF.
-- Permitir que o autor mantenha controlo sobre as suas ideias, interpretações e conclusões.
-
-## 2. Norma académica de referência
-
-A implementação deve tomar como fonte principal o documento **“Material de IPC - Prof. Milton Capitão - Actualizado”**, especialmente a Unidade V — Estrutura do Trabalho Científico e a Unidade VI — Normas de Citações e Referências Bibliográficas. Deve também considerar o documento **“Normas APA 6.ª Edição para Trabalhos de IPC”** e o material complementar sobre citações e referências em APA 6.ª edição.
-
-### 2.1. Regras de apresentação
-
-| Elemento | Regra indicada no material de IPC |
-|---|---|
-| Papel | A4 (21 × 29,7 cm), branco |
-| Margem superior | 3 cm |
-| Margem esquerda | 3 cm |
-| Margem inferior | 2 cm |
-| Margem direita | 2 cm |
-| Fonte do corpo | Times New Roman, tamanho 12 |
-| Cor do texto | Preto, excepto ilustrações |
-| Alinhamento do corpo | Justificado |
-| Espaçamento entre linhas | 1,5 |
-| Espaçamento entre parágrafos | 6 pt antes e depois |
-| Recuo da primeira linha | 1,25 cm |
-| Títulos | Alinhados à esquerda, numerados e hierarquizados |
-| Numeração dos elementos textuais | Da Introdução à Conclusão |
-| Citações directas longas | Espaçamento simples, recuo de 1 cm à esquerda e à direita; Times New Roman 11 ou Arial 10, conforme o guia |
-
-O documento resumido de APA 6.ª edição também menciona numeração no canto superior direito. A aplicação deve disponibilizar essa configuração como regra do perfil APA do projecto e permitir validá-la contra as instruções específicas da instituição. Em caso de divergência entre documentos, a regra institucional confirmada pelo orientador deve prevalecer.
-
-### 2.2. Estrutura do trabalho
-
-A plataforma deve organizar o documento em três grandes partes, de acordo com o material de IPC.
-
-#### A. Elementos pré-textuais
-
-- Capa.
-- Folha de rosto.
-- Dedicatória (opcional).
-- Agradecimentos (opcional).
-- Epígrafe (opcional).
-- Resumo.
-- Palavras-chave.
-- Listas de tabelas, figuras e outras ilustrações, quando aplicável.
-- Lista de siglas, símbolos e abreviaturas, quando aplicável.
-- Sumário (o guia assinala-o como opcional; a plataforma pode disponibilizá-lo como elemento configurável).
-
-#### B. Elementos textuais
-
-- Introdução.
-- Desenvolvimento:
-  - Fundamentação teórica;
-  - Revisão da literatura;
-  - Capítulos e subcapítulos definidos pelo autor;
-  - Metodologia;
-  - Apresentação, análise e discussão dos resultados, quando aplicável.
-- Conclusão.
-
-A organização concreta do desenvolvimento deve ser adaptável à área científica, ao tipo de pesquisa e às orientações do curso. O sistema não deve impor capítulos que não façam sentido para o desenho metodológico escolhido.
-
-#### C. Elementos pós-textuais
-
-- Referências bibliográficas (obrigatórias).
-- Apêndices (opcionais).
-- Anexos (opcionais).
-
-### 2.3. Numeração e hierarquia
-
-- Os elementos textuais devem ser numerados da Introdução à Conclusão.
-- Os títulos devem respeitar uma hierarquia visual e numérica coerente.
-- O número deve ficar separado do título por um espaço.
-- A plataforma deve renumerar automaticamente capítulos e subcapítulos quando o autor altera a ordem ou a hierarquia.
-- Os elementos pré-textuais e pós-textuais devem respeitar a configuração definida no perfil de formatação, sem receber numeração indevida.
-
-## 3. Citações e referências bibliográficas
-
-O perfil bibliográfico de referência é **APA, 6.ª edição**, conforme os materiais fornecidos. A implementação deve seguir esse perfil de forma consistente, sem misturar automaticamente regras de APA 7, ABNT, Chicago ou outros estilos.
-
-### 3.1. Citações directas curtas
-
-Segundo o guia, citações directas com até 40 palavras ou até três linhas devem ser integradas no parágrafo, entre aspas, acompanhadas por autor, ano e localização da fonte.
-
-Exemplo ilustrativo:
-
-> “Texto transcrito da fonte consultada” (Apelido, 2020, p. 25).
-
-### 3.2. Citações directas longas
-
-Citações com mais de 40 palavras devem ser apresentadas em bloco separado, sem aspas, com espaçamento simples e recuo de 1 cm à esquerda e à direita. O guia indica Times New Roman 11 ou Arial 10 para este tipo de citação.
-
-A plataforma deve aplicar automaticamente o estilo de bloco e solicitar a página ou localização exacta da fonte sempre que o utilizador marcar um excerto como citação directa.
-
-### 3.3. Citações indirectas
-
-As paráfrases devem identificar o apelido do autor e o ano de publicação. A indicação da página pode ser registada como informação adicional para facilitar a verificação da fonte.
-
-Exemplos:
-
-- Forma narrativa: Apelido (2020) defende que...
-- Forma parentética: ... (Apelido, 2020).
-
-O sistema deve distinguir uma paráfrase de uma transcrição literal e nunca apresentar texto gerado como se fosse uma citação real de um autor.
-
-### 3.4. Múltiplos autores
-
-O gestor de referências deve suportar as regras de autoria indicadas no guia APA 6.ª edição, incluindo obras com um autor, dois autores, três a cinco autores e seis ou mais autores. A forma de apresentação no texto e na lista final deve ser produzida pelo mesmo motor bibliográfico para evitar divergências.
-
-### 3.5. Referências bibliográficas
-
-- Organizar a lista por ordem alfabética do apelido do primeiro autor.
-- Incluir apenas fontes efectivamente citadas no trabalho.
-- Garantir que cada citação bibliográfica tem uma referência correspondente.
-- Garantir que cada referência listada é utilizada no texto, salvo excepção institucional explicitamente configurada.
-- Suportar livros, capítulos de livros, artigos científicos, jornais, revistas, documentos institucionais, páginas web, documentos electrónicos, teses e dissertações.
-- Registar DOI ou URL quando aplicável.
-- Permitir registo manual e importação assistida de metadados, sempre com confirmação do utilizador.
-
-A plataforma deve apresentar avisos quando existirem citações sem referência, referências não citadas, autores ou datas em falta, ou dados bibliográficos incompletos. Não deve inventar páginas, DOI, datas, editoras ou autores.
-
-## 4. Fluxo de criação de uma monografia
-
-O processo deve ser guiado, mas não rígido.
-
-1. **Criar projecto:** título provisório, instituição, curso, autor, orientador, local e ano.
-2. **Definir o tema:** assunto, delimitação temporal, espacial e temática.
-3. **Formular o problema:** pergunta de investigação clara, delimitada e investigável.
-4. **Definir objectivos:** objectivo geral e objectivos específicos alinhados com o problema.
-5. **Justificar a pesquisa:** relevância científica, social, académica e prática.
-6. **Definir hipóteses ou questões de investigação:** quando aplicável ao desenho do estudo.
-7. **Identificar variáveis ou categorias de análise:** quando aplicável.
-8. **Escolher a metodologia:** abordagem, tipo de pesquisa, métodos, técnicas, instrumentos, população e amostra, quando aplicável.
-9. **Construir a fundamentação teórica:** conceitos, autores, correntes, divergências, convergências e lacunas.
-10. **Desenvolver os capítulos:** redigir, organizar e rever cada secção.
-11. **Tratar e discutir os resultados:** relacionar evidências, objectivos, hipóteses e literatura.
-12. **Redigir a conclusão:** responder ao problema à luz dos resultados, apresentar implicações e sugestões de pesquisas futuras.
-13. **Organizar referências e elementos finais.**
-14. **Validar e exportar:** verificar estrutura, citações, referências e formatação antes da exportação.
-
-O sistema deve permitir avançar, recuar e alterar etapas sem bloquear o acesso ao documento.
-
-## 5. Requisitos funcionais
-
-### 5.1. Gestão de projectos
-
-- Criar, duplicar, arquivar e eliminar projectos, com confirmação.
-- Guardar título, tema, autor, curso, instituição, orientador, ano e estado.
-- Permitir que cada utilizador tenha vários projectos independentes.
-- Distinguir rascunho, em desenvolvimento, em revisão e versão final.
-- Permitir partilha controlada com orientadores ou colaboradores, caso essa funcionalidade seja activada.
-
-### 5.2. Editor académico
-
-- Editar títulos, subtítulos e parágrafos directamente no documento.
-- Adicionar, remover, mover e reorganizar secções.
-- Inserir tabelas, imagens, gráficos, quadros, legendas e notas.
-- Criar listas numeradas e não numeradas.
-- Inserir citações e referências a partir do gestor bibliográfico.
-- Aplicar estilos sem permitir que formatação manual desorganize o documento inteiro.
-- Disponibilizar edição confortável em computador, tablet e telemóvel.
-- Preservar o conteúdo quando o utilizador muda de secção, fecha o navegador ou perde temporariamente a ligação.
-
-### 5.3. Inserção de conteúdo
-
-O botão de adição deve ser simples, responsivo e contextual. Ao utilizá-lo, o autor deve poder inserir, no ponto seleccionado:
-
-- Título ou subtítulo;
-- Parágrafo;
-- Citação curta ou longa;
-- Tabela;
-- Imagem ou figura;
-- Gráfico ou quadro;
-- Lista;
-- Nota ou legenda.
-
-Os blocos devem poder ser editados, movidos e eliminados. A eliminação deve pedir confirmação quando houver conteúdo relevante.
-
-### 5.4. Gestor de referências
-
-Cada fonte deve possuir, sempre que aplicável:
-
-- Tipo de documento;
-- Autor ou autores;
-- Ano e data;
-- Título;
-- Título da publicação;
-- Edição e volume;
-- Número ou fascículo;
-- Páginas;
-- Local e editora;
-- DOI ou URL;
-- Data de consulta, quando necessária.
-
-A mesma fonte deve poder ser citada várias vezes sem ser registada repetidamente.
-
-### 5.5. Revisão e validação
-
-Criar um painel de verificação com, pelo menos:
-
-- Elementos obrigatórios em falta;
-- Secções vazias;
-- Problemas na hierarquia dos títulos;
-- Numeração inconsistente;
-- Citações sem referência;
-- Referências não citadas;
-- Fontes com metadados incompletos;
-- Citações directas sem página/localização;
-- Elementos gráficos sem legenda ou identificação;
-- Desvios de formatação;
-- Campos por preencher na capa e folha de rosto.
-
-Cada alerta deve indicar a localização do problema e uma acção possível. A validação é assistiva: não deve declarar que um trabalho é cientificamente correcto apenas por cumprir regras formais.
-
-## 6. Qualidade científica e apoio à escrita
-
-O sistema deve apoiar a produção académica sem substituir o pensamento do autor.
-
-- Distinguir claramente texto do autor, paráfrase, citação directa, comentário e conteúdo sugerido.
-- Incentivar a comparação crítica entre autores, teorias e resultados.
-- Ajudar a identificar convergências, divergências, limitações e lacunas na literatura.
-- Verificar a coerência entre problema, objectivos, metodologia, resultados e conclusão.
-- Sugerir melhorias de clareza, coesão, precisão conceptual e linguagem científica.
-- Não inventar autores, obras, citações, resultados, dados de campo ou referências.
-- Não criar resultados empíricos fictícios.
-- Não afirmar que foi realizada uma pesquisa, entrevista ou recolha de dados sem evidência fornecida pelo autor.
-- Assinalar conteúdo que necessita de fonte ou confirmação.
-- Manter a decisão final sobre argumentos, interpretações e conclusões com o autor.
-
-Qualquer funcionalidade de IA deve apresentar sugestões como propostas editáveis e identificáveis, nunca como factos automaticamente validados.
-
-## 7. Exportação e impressão
-
-A exportação deve produzir documentos utilizáveis academicamente, não apenas capturas da página web.
+# Plataforma de Trabalhos de Fim de Curso — ISA
+
+> Especificação funcional, académica e técnica para evoluir o projecto actual num sistema digital de criação, gestão, orientação, revisão e preparação de Trabalhos de Fim de Curso (TFC), em conformidade com o Regulamento Interno de Trabalhos de Fim de Curso do Instituto Superior de Angola (ISA), aprovado em 2021, incluindo os seus anexos e modelos.
+
+## 1. Fonte normativa obrigatória
+
+A única fonte normativa institucional deste produto é o ficheiro **Regulamento TFC ISA (Cunhas 2026).pdf**, fornecido pelo utilizador e colocado no repositório. O documento contém:
+- Regulamento Interno de TFC, artigos 1.º a 18.º;
+- Anexo I — Estrutura do Pré-projecto;
+- Anexo II — Estrutura do Trabalho de Fim de Curso;
+- Modelos de capa, folha de rosto, índice, capítulos, cronograma e conteúdo orientador.
+
+**Não utilizar como norma deste projecto** o material de IPC do Prof. Milton Capitão, nem regras genéricas de outras instituições. Quando o regulamento remete para APA, utilizar exclusivamente **APA, 6.ª edição, adoptada pelo ISA**.
+
+Em caso de omissão, contradição ou dúvida, assinalar a questão e permitir configuração validada pela DAC, coordenação ou orientação. Não inventar regras.
+
+## 2. Visão do sistema
+
+Transformar o site actual numa plataforma onde estudantes possam criar e gerir pré-projectos e TFC completos, construir a monografia, organizar fontes, receber orientação, acompanhar revisões e preparar a entrega e defesa.
+
+O produto deve gerar documentos académicos reais, não apenas páginas visualmente semelhantes a uma monografia. Conteúdo, estilos, paginação, estrutura, citações e referências devem ser persistentes, editáveis e exportáveis.
+
+### Objectivos
+- Criar e gerir pré-projectos e TFC.
+- Aplicar os modelos e regras específicas do ISA.
+- Guiar o estudante pelas etapas académicas.
+- Editar títulos, subtítulos, parágrafos, citações, tabelas, gráficos e imagens.
+- Gerir fontes e referências em APA 6.ª edição.
+- Gerar índice automático e numeração coerente.
+- Registar orientador, co-orientador, comentários, pareceres e versões.
+- Validar requisitos formais e assinalar elementos em falta.
+- Exportar DOCX e PDF fiéis aos modelos ISA.
+- Preparar a entrega e a defesa.
+
+## 3. Perfis e permissões
+
+### Estudante
+Cria o pré-projecto e o TFC, propõe tema e orientador, preenche os elementos científicos, submete versões, responde a comentários e prepara a entrega/defesa.
+
+### Orientador
+Acompanha o trabalho, comenta secções, recomenda bibliografia, regista pareceres e evolução, e comunica a conclusão do TFC à DAC.
+
+### Co-orientador
+Participa quando designado e aprovado, apoiando o orientador. O regulamento prevê um orientador; co-orientador é facultativo e sujeito a homologação.
+
+### Coordenação, Departamento Científico e DAC
+Acompanham a tramitação institucional, registam submissões, avaliações, aprovações, rejeições, prazos, documentação e informação da defesa.
+
+### Administrador técnico
+Gere contas, permissões e parâmetros técnicos. Não altera conteúdo científico sem autorização e registo.
+
+As permissões devem ser aplicadas no backend e na base de dados, nunca apenas escondendo controlos na interface.
+
+## 4. Fluxo institucional do TFC
+
+1. O estudante apresenta à Coordenação o tema pretendido e a proposta de orientador.
+2. O tema é avaliado pelo Departamento Científico e/ou grupo de trabalho competente.
+3. Após aprovação do tema, o estudante apresenta o pré-projecto.
+4. A DAC e as estruturas competentes analisam a viabilidade e comunicam a decisão.
+5. Em caso de rejeição, o estudante melhora o pré-projecto com o orientador ou apresenta nova proposta.
+6. Com parecer favorável, prossegue para a elaboração do TFC.
+7. O orientador acompanha a evolução e regista observações.
+8. O orientador comunica formalmente a conclusão do trabalho à DAC.
+9. O estudante entrega exemplares e documentação exigida.
+10. O TFC é avaliado em sessão pública e a classificação é registada.
+
+### Prazos e obrigações a acompanhar
+- O TFC deve ser executado no prazo de 12 meses contado do término do plano de estudos.
+- A DAC pode decidir uma prorrogação até 30 dias, mediante justificação fundamentada.
+- Os prazos de análise do pré-projecto, projecto e correcções previstos no artigo 5.º devem ser configuráveis e acompanhados.
+- O regulamento prevê quatro horas semanais para encontros de orientação, em dia e local acordados; admite comunicação online quando o encontro presencial não for possível.
+- Entrega mínima de quatro exemplares: três físicos e um digital, com a distribuição indicada no artigo 10.º.
+- Entrega com antecedência mínima de 30 dias da apresentação e defesa pública.
+- Local, data e hora da defesa publicados pelo menos 48 horas antes.
+- Após a análise do TFC pelos jurados, o estudante dispõe de 72 horas para dar entrada do trabalho, conforme artigo 11.º.
+
+Os prazos são obrigações regulamentares e não devem substituir decisões institucionais automáticas.
+
+## 5. Pré-projecto — Anexo I
+
+O sistema deve oferecer o seguinte modelo preenchível:
+
+1. Capa.
+2. Folha de rosto.
+3. Índice automático.
+4. Introdução:
+   - Contextualização;
+   - Problema/problemática (pergunta de partida);
+   - Hipóteses;
+   - Objectivo geral e objectivos específicos;
+   - Delimitação espacial e temporal;
+   - Limitações;
+   - Justificativa;
+   - Palavras-chave (3 a 5).
+5. Fundamentação teórica:
+   - Definição de termos e conceitos;
+   - Outras secções e subseções.
+6. Metodologia de pesquisa:
+   - Tipo(s) de pesquisa;
+   - Modelo(s) de abordagem/paradigmas;
+   - Níveis de métodos: teórico, empírico/experimental e estatístico/matemático;
+   - Técnicas de recolha;
+   - Instrumentos e procedimentos;
+   - População e amostra.
+7. Resultados esperados.
+8. Cronograma de actividades.
+9. Referências bibliográficas.
+
+### Formatação do pré-projecto
+- Máximo de 15 páginas.
+- Papel A4 branco, impressão apenas na frente.
+- Margens: superior/esquerda 3 cm; inferior/direita 2 cm.
+- Fonte Arial; corpo 12; texto preto (cores apenas em ilustrações).
+- Espaçamento 1,5; alinhamento justificado; 6 pt antes/depois dos parágrafos.
+- Paginação no canto inferior direito em algarismos árabes; capa e folha de rosto sem número visível; contagem a partir da Introdução.
+- Tema com máximo de 20 palavras.
+- Títulos principais: Arial 14, negrito, maiúsculas, alinhados à esquerda.
+- Subtítulo de primeira secção: Arial 13, negrito, iniciais maiúsculas.
+- Subtítulos de segunda secção e seguintes: Arial 12, negrito, iniciais maiúsculas.
+- Quadros/tabelas/legendas/ilustrações: tamanho 10; cabeçalho centrado, negrito e iniciais maiúsculas.
+- Citações longas e notas de rodapé: tamanho 10.
+- Redacção em terceira pessoa do plural ou impessoal.
+- Citações e referências em APA 6.ª edição, adoptada pelo ISA.
+
+### Capa e folha de rosto do pré-projecto
+Reproduzir o modelo do Anexo I, com insígnia actualizada do ISA, Região Académica, Departamento, Licenciatura/curso, designação PRÉ-PROJECTO, tema, autor, orientador/co-orientador com grau académico, cidade e ano. A folha de rosto não inclui a insígnia e inclui o texto institucional de apresentação indicado no modelo.
+
+## 6. Monografia/TFC — Anexo II
+
+### 6.1. Extensão e formatação
+- Mínimo de 50 páginas e máximo de 65 páginas.
+- Papel A4 branco, impressão apenas na frente.
+- Margens: superior/esquerda 3 cm; inferior/direita 2 cm.
+- Fonte Arial; corpo 12; texto preto, outras cores apenas em ilustrações.
+- Espaçamento 1,5; alinhamento justificado; 6 pt antes/depois dos parágrafos.
+- Redacção em terceira pessoa do plural ou impessoal.
+- Títulos principais: Arial 14, negrito, maiúsculas.
+- Subtítulo de primeira secção: Arial 13, negrito, inicial maiúscula.
+- Subtítulos de segunda secção e seguintes: Arial 12, negrito, inicial maiúscula.
+- Quadros e tabelas: tamanho 10; cabeçalho centrado, negrito e iniciais maiúsculas.
+- Gráficos: tamanho 10.
+- Citações longas e notas de rodapé: tamanho 10.
+- Citações e referências: APA 6.ª edição, adoptada pelo ISA.
+
+### 6.2. Paginação
+- Canto inferior direito, em algarismos árabes.
+- Capa e folha de rosto sem paginação visível.
+- Elementos pré-textuais com paginação romana, conforme o Anexo II.
+- Dedicatória, agradecimentos, epígrafe, resumo/abstract e anexos/apêndices seguem o tratamento de paginação definido no anexo.
+- Contagem principal inicia na Introdução como página 1 e prossegue até às referências bibliográficas.
+- Implementar secções reais do documento e reinício de paginação; nunca simular números como texto.
+
+### 6.3. Elementos pré-textuais
+- Capa;
+- Folha de rosto;
+- Folha de aprovação;
+- Dedicatória;
+- Agradecimentos;
+- Epígrafe;
+- Abstract;
+- Siglas e abreviaturas (facultativo);
+- Índice de quadros, tabelas e gráficos (facultativo);
+- Índice geral automático (obrigatório).
+
+A capa e a folha de rosto devem reproduzir os modelos do Anexo II. A folha de aprovação deve permitir preencher insígnia ISA, Região, Departamento, tema, Presidente, 1.º Vogal, 2.º Vogal, Secretário, classificação e data da entrega.
+
+### 6.4. Elementos textuais
+
+**1. INTRODUÇÃO**
+- Problema/problemática (pergunta de partida);
+- Hipóteses;
+- Objectivos geral e específicos;
+- Delimitação (espaço e tempo) e limitação;
+- Justificativa;
+- Estrutura do trabalho.
+
+**2. FUNDAMENTAÇÃO TEÓRICA**
+- Definição de termos e conceitos;
+- Outras secções, títulos e subtítulos.
+
+**3. METODOLOGIA DE PESQUISA**
+- Tipo(s) de pesquisa;
+- Modelo(s) de abordagem/paradigmas;
+- Níveis de métodos: teórico, empírico e estatístico/matemático;
+- Técnicas de recolha;
+- Instrumentos e procedimentos;
+- População e amostra;
+- Dificuldades encontradas.
+
+**4. RESULTADOS E DISCUSSÃO**
+- Apresentação e interpretação dos resultados;
+- Discussão dos resultados.
+
+**5. CONCLUSÕES**
+
+**6. SUGESTÕES**
+
+**7. REFERÊNCIAS BIBLIOGRÁFICAS**
+
+**8. APÊNDICES** (quando aplicável)
+
+**9. ANEXOS** (quando aplicável)
+
+A estrutura e a ordem regulamentar devem ser o padrão inicial. Adaptações específicas só devem ser feitas mediante orientação/validação institucional registada.
+
+### 6.5. Conceitos e fundamentação teórica
+O Anexo II determina que:
+- Os termos a definir correspondem às palavras de destaque do tema/palavras-chave.
+- Cada termo deve ter no mínimo três definições.
+- Deve dar-se preferência a autores diferentes e obras actuais, publicadas nos últimos cinco anos.
+- O estudante deve apresentar o seu ponto de vista sobre cada conceito.
+- A fundamentação deve articular autores e linhas de pensamento, não apenas reproduzir excertos.
+- Todas as ideias retiradas de fontes devem ser citadas em APA 6.
+
+Para cada conceito, o editor deve disponibilizar:
+1. Definição do primeiro autor e fonte;
+2. Definição do segundo autor e fonte;
+3. Definição do terceiro autor e fonte;
+4. Síntese comparativa e discussão crítica;
+5. Campo próprio para a posição/definição do autor do TFC.
+
+O campo da posição do estudante deve permanecer identificado e nunca ser preenchido automaticamente como se fosse a opinião do autor.
+
+### 6.6. Resultados, discussão e conclusão
+Os resultados devem descrever os dados efectivamente recolhidos, com tabelas, gráficos e figuras quando relevantes. A interpretação compara os resultados com os objectivos. A discussão deve triangular dados e literatura e evidenciar análise crítica. Não criar resultados empíricos fictícios nem hipóteses sem suporte. A conclusão responde à problemática, demonstra o cumprimento dos objectivos e indica o estado das hipóteses, quando existirem. As sugestões devem decorrer dos resultados e dirigir-se ao público-alvo pertinente.
+
+## 7. Citações e referências — APA 6.ª edição
+
+O regulamento ISA indica expressamente APA, 6.ª edição, para citações e referências.
+
+O gestor bibliográfico deve suportar citações directas e indirectas, citações curtas e longas, autoria individual e múltipla, livros, capítulos, artigos, relatórios, documentos institucionais, teses, dissertações e fontes electrónicas.
+
+- Cada citação deve estar ligada a uma fonte.
+- Citações directas devem conservar o texto original e localização exacta.
+- Paráfrases devem ser identificadas como tais e manter atribuição da ideia.
+- Detectar citações sem referência e referências não utilizadas.
+- Gerar lista final em APA 6 a partir das fontes efectivamente citadas.
+- Nunca inventar autores, datas, páginas, DOI, editoras ou títulos.
+- Não misturar APA 7, ABNT, Chicago ou estilos genéricos.
+
+## 8. Cronograma do pré-projecto
+
+Disponibilizar uma grelha mensal de Janeiro a Dezembro, como no Anexo I, com tarefas iniciais:
+- Criação e aprovação do tema;
+- Levantamento bibliográfico;
+- Leitura e documentação;
+- Elaboração e entrega do pré-projecto;
+- Construção do referencial teórico e conceptual;
+- Elaboração dos instrumentos;
+- Aplicação dos instrumentos;
+- Análise e tratamento dos dados;
+- Redacção;
+- Revisão, correcção e compilação;
+- Entrega;
+- Defesa.
+
+O estudante pode acrescentar, remover ou renomear tarefas sem quebrar a grelha ou exportação.
+
+## 9. Orientação e revisão
+
+Implementar área partilhada estudante/orientador, comentários ancorados em secções, estados (rascunho, submetido, em revisão, requer correcções, aprovado para próxima etapa), histórico de versões, registo de encontros, tarefas, pareceres e recomendações bibliográficas, notificações internas e registo da conclusão pelo orientador.
+
+Respeitar a regra de um orientador por TFC; co-orientação facultativa e sujeita a homologação.
+
+## 10. Entrega e defesa
+
+### Entrega
+Criar checklist para os documentos referidos no artigo 11.º:
+- Ficha académica;
+- Declaração de não devedor, incluindo emolumentos da defesa;
+- Curriculum Vitae;
+- Certificado original do Ensino Médio com visto exigido;
+- Cópia do B.I.
+
+Controlar quatro exemplares (três físicos e um digital), a distribuição do artigo 10.º e antecedência mínima de 30 dias.
+
+### Defesa
+Registar data, hora, local, composição do júri, documentos, notas e resultado.
+
+Regras a representar:
+- Júri de quatro elementos: Presidente, 1.º Vogal (Oponente), 2.º Vogal (Orientador) e Secretário sem direito a voto.
+- Presidente com grau de Doutor ou Mestre.
+- Oponente da área ou disciplina afim.
+- Exposição do candidato entre 10 e 15 minutos.
+- Duração máxima da sessão de debate: 90 minutos.
+- Classificação final pela média ponderada da nota do trabalho escrito e da defesa pública, numa escala de 0 a 20.
+- Aprovação com classificação igual ou superior a 10 valores.
+
+A plataforma regista notas e pareceres, mas não substitui o júri nem decide automaticamente a avaliação.
+
+## 11. Editor académico
+
+- Inserir, editar, mover e eliminar títulos, subtítulos e parágrafos.
+- Adicionar citações, notas de rodapé, tabelas, quadros, gráficos, imagens e legendas.
+- Gerar listas de ilustrações e índice automaticamente.
+- Reordenar secções e actualizar a numeração hierárquica.
+- Distinguir elementos pré-textuais, textuais e pós-textuais.
+- Permitir edição responsiva e acessível.
+- Gravar automaticamente e recuperar alterações após falhas de ligação.
+
+### Inserção rápida
+O botão “+” deve ser simples, responsivo e contextual:
+- Adicionar título/subtítulo;
+- Adicionar parágrafo;
+- Inserir citação;
+- Inserir tabela/quadro;
+- Inserir imagem/gráfico;
+- Inserir nota de rodapé;
+- Adicionar referência;
+- Adicionar secção regulamentar.
+
+Os blocos são persistentes, reordenáveis e elimináveis com confirmação.
+
+## 12. Validação de conformidade ISA
+
+Criar verificadores separados para pré-projecto e TFC.
+
+### Pré-projecto
+- Máximo de 15 páginas;
+- Capa, folha de rosto e índice;
+- Tema até 20 palavras;
+- 3 a 5 palavras-chave;
+- Secções obrigatórias e cronograma;
+- Arial 12, margens, espaçamento, alinhamento e paginação;
+- APA 6.
+
+### TFC
+- Entre 50 e 65 páginas;
+- Elementos pré-textuais e índice automático;
+- Estrutura textual conforme Anexo II;
+- Conclusões, sugestões e referências;
+- Apêndices/anexos quando aplicáveis;
+- Mínimo de três definições por conceito e posição do autor;
+- Formatação Arial, margens, espaçamento e paginação;
+- APA 6;
+- Capa, folha de rosto e folha de aprovação.
+
+Cada alerta deve indicar regra, localização e correcção sugerida. A conformidade formal não garante qualidade científica; a avaliação científica compete ao orientador, às comissões e ao júri.
+
+## 13. Exportação DOCX e PDF
+
+A exportação deve reproduzir os modelos ISA, não converter simplesmente a página web em PDF.
 
 ### DOCX
-
-- Documento A4;
-- Margens configuradas segundo o perfil académico;
-- Estilos reais de títulos e parágrafos;
-- Numeração automática;
-- Cabeçalhos e paginação;
-- Sumário actualizável;
-- Citações e referências formatadas;
-- Imagens, tabelas e legendas preservadas;
-- Quebras de página e secção coerentes.
+A4, margens ISA, Arial e tamanhos por nível, estilos reais de títulos, paginação romana/árabe por secção, índice automático, capas, folha de aprovação, APA 6, tabelas, gráficos, imagens, legendas, notas, cronograma e quebras correctas.
 
 ### PDF
+Paginação estável, texto pesquisável, fontes e tabelas preservadas, sem cortes, com pré-visualização.
 
-- Paginação estável;
-- Tipografia e margens consistentes;
-- Sumário e numeração;
-- Tabelas e imagens sem cortes;
-- Texto seleccionável e pesquisável;
-- Resultado visual próximo do DOCX.
+Disponibilizar rascunho e versão final com relatório de conformidade. Avisos não críticos não devem impedir exportar rascunhos.
 
-Antes de exportar, apresentar uma pré-visualização e um relatório de validação. O utilizador deve poder exportar um rascunho mesmo que existam avisos, mas o sistema deve distinguir claramente rascunho de versão validada.
+## 14. Arquitectura técnica
 
-## 8. Arquitectura técnica de referência
-
-### Estado actual conhecido
-
-O projecto existente utiliza uma página web baseada em HTML, CSS e JavaScript, com integração ao Supabase. A autenticação e os papéis editoriais já foram preparados para o site actual. Existe uma funcionalidade de edição de textos e armazenamento de conteúdos em Supabase.
-
-A plataforma de monografias deve evoluir a partir deste projecto de forma incremental. Não se deve substituir a aplicação actual nem introduzir uma nova tecnologia sem avaliar primeiro a compatibilidade, o custo e o impacto sobre o que já funciona.
+### Estado actual
+O projecto existente é uma aplicação web com HTML, CSS e JavaScript integrada com Supabase. A autenticação editorial e edição de textos já foram preparadas. A evolução deve partir do código e base de dados existentes, preservando funcionalidades e conteúdo.
 
 ### Componentes propostos
+- Frontend responsivo com editor académico;
+- Supabase Auth;
+- PostgreSQL/Supabase;
+- Supabase Storage para anexos, imagens e exportações;
+- Motor de regras ISA;
+- Serviço de exportação DOCX/PDF;
+- Histórico de versões e comentários;
+- IA opcional, com fontes verificáveis e controlo humano.
 
-- **Frontend:** interface web responsiva e editor de documentos.
-- **Autenticação:** Supabase Auth.
-- **Base de dados:** PostgreSQL através do Supabase.
-- **Ficheiros:** Supabase Storage para imagens, anexos e documentos exportados.
-- **Persistência:** gravação automática com indicador de estado e controlo de conflitos.
-- **Exportação:** serviço ou biblioteca própria para gerar DOCX e PDF com base nos dados estruturados.
-- **Validação:** motor de regras académicas configurável por perfil.
-- **IA (opcional):** assistência à escrita e revisão, com protecção contra referências e dados inventados.
+### Entidades propostas (não assumidas como já existentes)
 
-### Modelo de dados proposto
-
-O modelo seguinte é uma proposta de evolução; não significa que estas tabelas já existam na base de dados.
-
-| Entidade | Responsabilidade |
+| Entidade | Finalidade |
 |---|---|
-| profiles | Perfil e identidade do utilizador |
-| monographs | Projectos de monografia e metadados |
-| monograph_members | Autores, orientadores e colaboradores com permissões |
-| monograph_sections | Secções, capítulos e hierarquia |
-| content_blocks | Parágrafos, títulos, citações, tabelas e outros blocos |
-| sources | Registo bibliográfico das fontes |
-| citations | Ligações entre blocos de texto e fontes |
-| document_assets | Imagens, anexos, tabelas e ficheiros |
-| formatting_profiles | Regras de apresentação e normas institucionais |
-| document_versions | Histórico e recuperação de versões |
-| review_comments | Comentários e observações de revisão |
-| export_jobs | Registo das exportações DOCX/PDF |
+| profiles | Identidade do utilizador |
+| tfc_projects | Projecto, curso, tema, estado e metadados |
+| tfc_members | Estudante, orientador, co-orientador e permissões |
+| tfc_sections | Estrutura e hierarquia |
+| tfc_content_blocks | Texto, títulos, citações, tabelas e elementos |
+| tfc_sources | Fontes bibliográficas |
+| tfc_citations | Relação entre texto e fontes |
+| tfc_assets | Imagens, anexos e documentos |
+| tfc_reviews | Comentários, pareceres e estados |
+| tfc_versions | Histórico e recuperação |
+| tfc_meetings | Encontros de orientação |
+| tfc_submissions | Submissões e entregas |
+| tfc_defenses | Júri, data, notas e resultado |
+| isa_format_profiles | Regras de formatação ISA |
+| tfc_exports | Histórico de exportações |
 
-### Segurança e permissões
+### Segurança
+RLS em todas as tabelas privadas; estudante apenas nos seus projectos e partilhas; orientador apenas nos projectos atribuídos; coordenação/DAC com permissões institucionais; segredos apenas no servidor; uploads validados; histórico protegido; nunca confiar só no frontend.
 
-- Aplicar Row Level Security (RLS) em todas as tabelas com dados privados.
-- Um utilizador só pode consultar e alterar projectos aos quais tem acesso.
-- Orientadores e colaboradores devem possuir permissões explícitas e limitadas.
-- Operações administrativas devem ser separadas das permissões de autoria.
-- Chaves secretas nunca podem ser expostas no frontend.
-- Validar uploads por tipo, tamanho e permissões.
-- Registar alterações relevantes e proteger o histórico de versões.
-- Não permitir que um utilizador altere documentos de outro por manipulação de identificadores.
+## 15. Experiência de utilização
 
-## 9. Interface e experiência do utilizador
+Interface limpa, discreta e centrada na escrita. Manter a identidade visual actual. Navegação por secções e progresso do TFC. Editor com pré-visualização, botão “+” contextual, estado de gravação visível, poucos modais, responsividade desktop/tablet/mobile e português claro. Distinguir avisos formais, recomendações científicas e decisões institucionais.
 
-A interface deve ser simples, académica e discreta.
+## 16. Plano de implementação
 
-- Manter o estilo visual existente como ponto de partida.
-- Priorizar a área de escrita e reduzir elementos decorativos.
-- Utilizar uma navegação lateral ou painel de secções para percorrer a monografia.
-- Manter uma barra contextual para inserir conteúdo e aplicar estilos.
-- Mostrar o estado de gravação: a guardar, guardado ou erro.
-- Disponibilizar pré-visualização do documento.
-- Evitar abrir modais para tarefas simples que possam ser feitas directamente no editor.
-- Garantir responsividade e acessibilidade por teclado.
-- Não usar elementos visuais que distraiam da leitura e da escrita.
+1. **Auditoria e fundação:** inspeccionar código/Supabase, mapear autenticação, tabelas, políticas e Storage; criar projectos e permissões sem remover funcionalidades.
+2. **Pré-projecto:** fluxo, editor, capa, folha de rosto, índice, secções, cronograma, limite de 15 páginas e formatação.
+3. **Monografia:** estrutura Anexo II, capa, folha de rosto, folha de aprovação, paginação e estilos.
+4. **Referências e qualidade científica:** APA 6, ligações citação-fonte, validação dos conceitos e revisão de coerência.
+5. **Orientação e tramitação:** comentários, pareceres, histórico, encontros, submissões, checklist de entrega e defesa.
+6. **Exportação e QA:** DOCX/PDF, testes de paginação, conformidade, permissões, persistência e dispositivos.
 
-## 10. Etapas de implementação
+## 17. Critérios de aceitação e testes
 
-### Fase 1 — Fundação do produto
+Uma funcionalidade só está concluída quando pode ser executada na interface, persiste no Supabase, sobrevive a recarregamento, aplica permissões no backend, trata erros, funciona em desktop/mobile e foi testada.
 
-- Mapear o código e a base de dados existentes.
-- Preservar autenticação, permissões e conteúdos actuais.
-- Criar o conceito de projecto de monografia.
-- Implementar estrutura de secções e blocos editáveis.
-- Garantir persistência e recuperação de dados.
+Testes mínimos:
+- Criar dois projectos na mesma conta;
+- Criar pré-projecto e validar limite de 15 páginas;
+- Continuar para TFC sem perda de conteúdo;
+- Validar limite de 50–65 páginas;
+- Testar capas e folha de aprovação;
+- Reordenar capítulos e actualizar índice/paginação;
+- Inserir três definições e posição do autor;
+- Registar fontes e citações APA 6;
+- Detectar citações sem referência;
+- Testar permissões estudante/orientador/coordenação;
+- Registar submissão, parecer e correcções;
+- Exportar DOCX/PDF e comparar com modelos ISA;
+- Recuperar após perda de ligação.
 
-### Fase 2 — Editor e estrutura académica
+## 18. Princípios de desenvolvimento
 
-- Criar editor por secções.
-- Implementar elementos pré-textuais, textuais e pós-textuais.
-- Implementar títulos hierárquicos e numeração automática.
-- Criar inserção de parágrafos, citações, tabelas e imagens.
-- Implementar gravação automática e histórico.
-
-### Fase 3 — Referências e validação
-
-- Criar gestor bibliográfico APA 6.ª edição.
-- Ligar citações às fontes.
-- Gerar referências automaticamente.
-- Implementar painel de conformidade académica.
-- Criar validação de estrutura, citações e formatação.
-
-### Fase 4 — Exportação
-
-- Gerar DOCX.
-- Gerar PDF.
-- Implementar pré-visualização e impressão.
-- Testar quebras de página, paginação, tabelas e referências.
-
-### Fase 5 — Revisão e colaboração
-
-- Permitir comentários e revisão.
-- Implementar partilha por permissões.
-- Criar comparação entre versões.
-- Adicionar assistência de escrita, se aprovada.
-
-Cada fase deve ser testada antes de avançar. Não declarar uma funcionalidade concluída apenas porque a interface foi criada.
-
-## 11. Critérios de aceitação
-
-Uma funcionalidade só é considerada concluída quando:
-
-1. A operação pode ser realizada pela interface.
-2. Os dados são guardados na base de dados.
-3. Os dados permanecem após actualizar ou reabrir a página.
-4. As permissões impedem acesso indevido.
-5. Estados de erro são apresentados de forma compreensível.
-6. A interface funciona em computador e telemóvel.
-7. A funcionalidade foi testada com dados reais de teste.
-8. A exportação, quando aplicável, preserva o conteúdo e a formatação.
-
-### Testes essenciais
-
-- Criar duas monografias independentes na mesma conta.
-- Editar secções e confirmar persistência após recarregar.
-- Reordenar capítulos e verificar a numeração.
-- Inserir a mesma fonte em várias citações.
-- Confirmar que a bibliografia não duplica fontes.
-- Detectar citações sem referência e referências sem citação.
-- Testar permissões entre dois utilizadores.
-- Exportar DOCX e PDF e comparar com a pré-visualização.
-- Testar perda temporária de ligação e recuperação de gravação.
-- Confirmar que a versão pública do site não expõe conteúdo privado.
-
-## 12. Princípios de desenvolvimento
-
-- Preservar o que já funciona.
+- O Regulamento TFC ISA e os seus anexos são a referência institucional deste projecto.
+- Não usar material de outra instituição como substituição.
+- Não inventar regras ausentes do regulamento.
+- Preservar funcionalidades existentes.
 - Fazer alterações pequenas, rastreáveis e reversíveis.
 - Não executar migrações destrutivas sem análise e aprovação.
-- Validar primeiro em ambiente de desenvolvimento.
-- Evitar custos adicionais e serviços pagos sempre que uma alternativa segura e gratuita seja suficiente.
+- Validar em desenvolvimento antes de produção.
+- Priorizar soluções gratuitas e evitar custos adicionais.
 - Manter GitHub como centro do código e histórico.
 - Não expor credenciais, tokens ou chaves privadas.
-- Documentar migrações, variáveis de ambiente e decisões arquitecturais.
-- Distinguir claramente funcionalidades implementadas, em desenvolvimento e planeadas.
-- Não afirmar que uma funcionalidade foi testada sem executar o teste correspondente.
-
-## 13. Fontes normativas do projecto
-
-Documentos fornecidos pelo utilizador e que devem permanecer como referência de implementação:
-
-1. **Material de IPC - Prof. Milton Capitão - Actualizado** — Unidade V, “Estrutura do Trabalho Científico”, e Unidade VI, “Normas de Citações e Referências Bibliográficas”.
-2. **Normas APA 6.ª Edição para Trabalhos de IPC**.
-3. **APA_Citacoes_Referencias.md** — material complementar sobre citações e referências bibliográficas.
-
-### Nota sobre divergências normativas
-
-Os documentos fornecidos apresentam regras resumidas e algumas diferenças de apresentação. Por exemplo, o material de IPC define espaçamento de 1,5 e margens 3 cm superior/esquerda e 2 cm inferior/direita, enquanto o resumo de APA apresenta outras medidas. A aplicação deve manter um perfil institucional baseado no material de IPC e permitir ajustes explícitos quando a instituição ou o orientador determinar uma regra diferente. Não se deve alterar silenciosamente a norma nem misturar estilos bibliográficos.
+- Distinguir funcionalidades implementadas, em desenvolvimento e planeadas.
+- Não afirmar que algo foi testado sem executar o teste.
 
 ---
 
-## Estado deste documento
+## Documento normativo
 
-Este README é a especificação de produto e o roteiro de implementação. As funcionalidades descritas como propostas ou fases futuras não devem ser interpretadas como já implementadas. O estado real deve ser actualizado à medida que cada componente for desenvolvido e testado.
+**Regulamento Interno de Trabalhos de Fim de Curso — Instituto Superior de Angola (ISA), Luanda, 2021**, fornecido pelo utilizador como Regulamento TFC ISA (Cunhas 2026).pdf, incluindo o regulamento principal e Anexos I e II. O regulamento principal contém os artigos 1.º a 18.º; o Anexo I define o pré-projecto e o Anexo II define estrutura e formatação do TFC.
+
+## Estado deste README
+
+Este ficheiro descreve requisitos e roteiro de desenvolvimento. Não significa que todas as funcionalidades estejam implementadas. O estado real deve ser actualizado após cada entrega e teste.
